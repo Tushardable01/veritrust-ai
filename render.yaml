@@ -1,0 +1,30 @@
+# Render Blueprint: one web service that runs the API and serves the built React app.
+# Secrets (marked sync: false) are asked for when the Blueprint is first created.
+services:
+  - type: web
+    name: veritrust-ai
+    runtime: node
+    plan: free
+    autoDeploy: true
+    # The client needs its dev dependencies (Vite, Tailwind) to build, so they are installed explicitly.
+    buildCommand: npm install --prefix server && npm install --prefix client --include=dev && npm run build --prefix client
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Public-demo protection: no uploads, and at most 60 verifications per day across all visitors.
+      - key: DEMO_ONLY
+        value: "true"
+      - key: DAILY_VERIFY_LIMIT
+        value: "60"
+      - key: VECTOR_SEARCH_MODE
+        value: local
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

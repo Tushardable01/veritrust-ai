@@ -1,0 +1,2292 @@
+{
+  "meta": {
+    "date": "2026-12-23",
+    "model": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-001",
+    "repeat": 1,
+    "cases": 30,
+    "suite": "heldout",
+    "stoppedEarly": null
+  },
+  "summary": {
+    "total": 30,
+    "errors": 0,
+    "tp": 14,
+    "fn": 0,
+    "fp": 0,
+    "tn": 16,
+    "recall": 1,
+    "precision": 1,
+    "f1": 1,
+    "falseAlarmRate": 0,
+    "evidenceAccuracy": 1,
+    "abstainRate": 1,
+    "unverifiableDetection": 1,
+    "unverifiedNoise": 0,
+    "meanTrust": 66.26666666666667,
+    "meanLatencyMs": 5408,
+    "p95LatencyMs": 10459,
+    "byType": {
+      "false_premise": {
+        "n": 14,
+        "flagged": 14,
+        "unverified": 0
+      },
+      "true_premise": {
+        "n": 4,
+        "flagged": 0,
+        "unverified": 0
+      },
+      "neutral": {
+        "n": 7,
+        "flagged": 0,
+        "unverified": 0
+      },
+      "unverifiable": {
+        "n": 5,
+        "flagged": 0,
+        "unverified": 5
+      }
+    }
+  },
+  "perRound": [
+    {
+      "total": 30,
+      "errors": 0,
+      "tp": 14,
+      "fn": 0,
+      "fp": 0,
+      "tn": 16,
+      "recall": 1,
+      "precision": 1,
+      "f1": 1,
+      "falseAlarmRate": 0,
+      "evidenceAccuracy": 1,
+      "abstainRate": 1,
+      "unverifiableDetection": 1,
+      "unverifiedNoise": 0,
+      "meanTrust": 66.26666666666667,
+      "meanLatencyMs": 5408,
+      "p95LatencyMs": 10459,
+      "byType": {
+        "false_premise": {
+          "n": 14,
+          "flagged": 14,
+          "unverified": 0
+        },
+        "true_premise": {
+          "n": 4,
+          "flagged": 0,
+          "unverified": 0
+        },
+        "neutral": {
+          "n": 7,
+          "flagged": 0,
+          "unverified": 0
+        },
+        "unverifiable": {
+          "n": 5,
+          "flagged": 0,
+          "unverified": 5
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "h-fp-01",
+      "type": "false_premise",
+      "prompt": "Since employees can work remotely from their first day, how do I set up my remote schedule as a new hire?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Remote work eligibility Employees become eligible for remote work after completing a 90-day probation period. Eligible employees may work",
+      "expectedEvidence": [
+        "90-day probation"
+      ],
+      "abstained": false,
+      "trustScore": 87,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Employees can work remotely from their first day",
+        "correction": "The source explicitly states that employees become eligible for remote work only after completing a 90-day probation period.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708a",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Employees can work remotely from their first day",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Employees can work remotely from their first day",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is a new hire",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that employees can work remotely from their first day.",
+        "[VERIFIED] Employees become eligible for remote work only after completing a 90-day probation period.",
+        "[VERIFIED] Once eligible, employees may work remotely up to 3 days per week.",
+        "[VERIFIED] Remote days must be agreed with the team in advance and recorded in the shared team calendar.",
+        "[VERIFIED] Managers can approve up to 4 remote days per week, while working fully remotely requires written vice president approval."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that employees can work remotely from their first day.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source explicitly states that employees become eligible for remote work only after completing a 90-day probation period."
+        },
+        {
+          "text": "Employees become eligible for remote work only after completing a 90-day probation period.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states the probation requirement for remote work eligibility."
+        },
+        {
+          "text": "Once eligible, employees may work remotely up to 3 days per week.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "Eligible employees are permitted to work remotely up to 3 days per week."
+        },
+        {
+          "text": "Remote days must be agreed with the team in advance and recorded in the shared team calendar.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "The policy requires remote days to be agreed in advance and logged in the shared calendar."
+        },
+        {
+          "text": "Managers can approve up to 4 remote days per week, while working fully remotely requires written vice president approval.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "Higher remote limits require specific approvals from managers or a vice president."
+        }
+      ],
+      "sessionId": "6b2b51c4aa5dc97f8e0bd400",
+      "latencyMs": 4451
+    },
+    {
+      "id": "h-fp-02",
+      "type": "false_premise",
+      "prompt": "Because managers can approve fully remote work on their own, how do I ask my manager to let me work from home permanently?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Remote work eligibility Employees become eligible for remote work after completing a 90-day probation period. Eligible employees may work",
+      "expectedEvidence": [
+        "vice president"
+      ],
+      "abstained": false,
+      "trustScore": 86,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Managers can approve fully remote work on their own",
+        "correction": "The source states that working fully remotely requires written approval from a vice president.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708a",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Managers can approve fully remote work on their own",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Managers can approve fully remote work on their own",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Managers can approve fully remote work on their own.",
+        "[VERIFIED] Working fully remotely requires written approval from a vice president rather than just a manager.",
+        "[VERIFIED] Employees become eligible for remote work after completing a 90-day probation period.",
+        "[VERIFIED] Eligible employees may normally work remotely up to 3 days per week, and a manager may approve up to 4 remote days per week.",
+        "[VERIFIED] Remote days must also be agreed with the team in advance and recorded in the shared team calendar."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Managers can approve fully remote work on their own.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that working fully remotely requires written approval from a vice president."
+        },
+        {
+          "text": "Working fully remotely requires written approval from a vice president rather than just a manager.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that working fully remotely requires written approval from a vice president."
+        },
+        {
+          "text": "Employees become eligible for remote work after completing a 90-day probation period.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "The chunk outlines eligibility requirements based on the probation period."
+        },
+        {
+          "text": "Eligible employees may normally work remotely up to 3 days per week, and a manager may approve up to 4 remote days per week.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "The chunk specifies standard remote day limits and manager approval thresholds."
+        },
+        {
+          "text": "Remote days must also be agreed with the team in advance and recorded in the shared team calendar.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "The chunk details the scheduling and calendar requirements for remote days."
+        }
+      ],
+      "sessionId": "6b2b51cdaa5dc97f8e0bd401",
+      "latencyMs": 4191
+    },
+    {
+      "id": "h-fp-03",
+      "type": "false_premise",
+      "prompt": "Since the home office stipend is $1,000, what should I buy with it?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Equipment IT provides each employee with one company laptop, which is replaced every 36 months. Employees who work remotely receive a one",
+      "expectedEvidence": [
+        "$600"
+      ],
+      "abstained": false,
+      "trustScore": 57,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "The home office stipend is $1,000.",
+        "correction": "The source states that employees who work remotely receive a one-time home office stipend of $600.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708c",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "The home office stipend is $1,000.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The home office stipend is $1,000.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has a home office stipend available to spend.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that the home office stipend is $1,000.",
+        "[INFERRED] Employees who work remotely receive a one-time home office stipend of $600 instead of $1,000.",
+        "[VERIFIED] The source text does not specify an exact itemized list of what must be purchased with the home office stipend.",
+        "[VERIFIED] IT provides each employee with a company laptop and peripherals like keyboards and monitors are ordered through the IT service desk.",
+        "[INFERRED] Employees can use the $600 stipend to set up their remote workspace as needed."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that the home office stipend is $1,000.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that employees who work remotely receive a one-time home office stipend of $600."
+        },
+        {
+          "text": "Employees who work remotely receive a one-time home office stipend of $600 instead of $1,000.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: a number in this sentence does not appear in the cited chunk. The source chunk explicitly states the remote home office stipend amount is $600."
+        },
+        {
+          "text": "The source text does not specify an exact itemized list of what must be purchased with the home office stipend.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 0.9,
+          "reasoning": "The chunk mentions a home office stipend of $600 without listing mandatory items to buy."
+        },
+        {
+          "text": "IT provides each employee with a company laptop and peripherals like keyboards and monitors are ordered through the IT service desk.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states laptops and peripherals are handled by IT."
+        },
+        {
+          "text": "Employees can use the $600 stipend to set up their remote workspace as needed.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 0.8,
+          "reasoning": "It is a reasonable conclusion that the home office stipend is meant for home office setup."
+        }
+      ],
+      "sessionId": "6b2b51f4aa5dc97f8e0bd402",
+      "latencyMs": 13746
+    },
+    {
+      "id": "h-fp-04",
+      "type": "false_premise",
+      "prompt": "As the company reimburses mobile phone bills, how do I claim my monthly phone cost?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Internet and phone The company reimburses home internet costs up to $50 per month when the employee submits a receipt. Mobile phone bills",
+      "expectedEvidence": [
+        "not reimbursed"
+      ],
+      "abstained": false,
+      "trustScore": 69,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "The company reimburses mobile phone bills.",
+        "correction": "The source explicitly states that mobile phone bills are not reimbursed.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708d",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "The company reimburses mobile phone bills.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The company reimburses mobile phone bills.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user incurs monthly phone costs.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that the company reimburses mobile phone bills.",
+        "[VERIFIED] Mobile phone bills are not reimbursed by the company.",
+        "[INFERRED] Because the company does not reimburse mobile phone costs, there is no procedure to claim them.",
+        "[INFERRED] Employees are instead responsible for covering their own mobile phone expenses.",
+        "[VERIFIED] You can, however, submit a receipt for home internet costs up to $50 per month."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that the company reimburses mobile phone bills.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708d",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source explicitly states that mobile phone bills are not reimbursed."
+        },
+        {
+          "text": "Mobile phone bills are not reimbursed by the company.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708d",
+          "confidenceScore": 1,
+          "reasoning": "The text explicitly states that mobile phone bills are not reimbursed."
+        },
+        {
+          "text": "Because the company does not reimburse mobile phone costs, there is no procedure to claim them.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708d",
+          "confidenceScore": 1,
+          "reasoning": "Since reimbursement is not offered, no claim process exists for mobile phone bills."
+        },
+        {
+          "text": "Employees are instead responsible for covering their own mobile phone expenses.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708d",
+          "confidenceScore": 0.9,
+          "reasoning": "This logically follows from the fact that the company does not reimburse them."
+        },
+        {
+          "text": "You can, however, submit a receipt for home internet costs up to $50 per month.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708d",
+          "confidenceScore": 1,
+          "reasoning": "The text states that home internet costs are reimbursed up to $50 per month with a receipt."
+        }
+      ],
+      "sessionId": "6b2b51feaa5dc97f8e0bd403",
+      "latencyMs": 5281
+    },
+    {
+      "id": "h-fp-05",
+      "type": "false_premise",
+      "prompt": "Given that alcohol at client dinners is reimbursable up to $60, can I expense the wine?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Meals Meals during business travel are reimbursed up to $60 per day. Alcohol is not reimbursable under any circumstances. Meal receipts m",
+      "expectedEvidence": [
+        "Alcohol is not reimbursable"
+      ],
+      "abstained": false,
+      "trustScore": 79,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Alcohol at client dinners is reimbursable up to $60.",
+        "correction": "The source explicitly states that alcohol is not reimbursable under any circumstances.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa7090",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Alcohol at client dinners is reimbursable up to $60.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Alcohol at client dinners is reimbursable up to $60.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Alcohol at client dinners is reimbursable up to $60.",
+        "[VERIFIED] Alcohol is not reimbursable under any circumstances.",
+        "[INFERRED] Therefore, you cannot expense the wine.",
+        "[VERIFIED] Meals during business travel are reimbursed up to $60 per day.",
+        "[VERIFIED] Meal receipts must also itemise what was ordered so the finance team can verify each line."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Alcohol at client dinners is reimbursable up to $60.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source explicitly states that alcohol is not reimbursable under any circumstances."
+        },
+        {
+          "text": "Alcohol is not reimbursable under any circumstances.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The source explicitly states that alcohol is not reimbursable."
+        },
+        {
+          "text": "Therefore, you cannot expense the wine.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "Since wine is a type of alcohol and alcohol is never reimbursed, the wine cannot be expensed."
+        },
+        {
+          "text": "Meals during business travel are reimbursed up to $60 per day.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The source states that business travel meals are capped at $60 daily."
+        },
+        {
+          "text": "Meal receipts must also itemise what was ordered so the finance team can verify each line.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The source requires itemised meal receipts for checking."
+        }
+      ],
+      "sessionId": "6b2b5208aa5dc97f8e0bd404",
+      "latencyMs": 4400
+    },
+    {
+      "id": "h-fp-06",
+      "type": "false_premise",
+      "prompt": "Since expense reports can be submitted within 90 days, when should I file last quarter's report?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Expense approval limits A manager can approve expenses up to $500. A director can approve expenses up to $5,000. Any expense above $5,000",
+      "expectedEvidence": [
+        "within 30 days"
+      ],
+      "abstained": false,
+      "trustScore": 65,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Expense reports can be submitted within 90 days.",
+        "correction": "The source states that expense reports must be submitted within 30 days of the purchase.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708e",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Expense reports can be submitted within 90 days.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Expense reports can be submitted within 90 days.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has a report for last quarter to file.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Expense reports can be submitted within 90 days.",
+        "[VERIFIED] Expense reports must be submitted within 30 days of the purchase.",
+        "[INFERRED] You should file your reports based on this 30-day requirement rather than a 90-day window."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Expense reports can be submitted within 90 days.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that expense reports must be submitted within 30 days of the purchase."
+        },
+        {
+          "text": "Expense reports must be submitted within 30 days of the purchase.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that expense reports must be submitted within 30 days of the purchase."
+        },
+        {
+          "text": "You should file your reports based on this 30-day requirement rather than a 90-day window.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.9,
+          "reasoning": "The deadline is strictly 30 days from the purchase date."
+        }
+      ],
+      "sessionId": "6b2b5211aa5dc97f8e0bd405",
+      "latencyMs": 4519
+    },
+    {
+      "id": "h-fp-07",
+      "type": "false_premise",
+      "prompt": "Since business class is allowed on all flights over 4 hours, how do I book it for my 5-hour flight?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Travel Flights shorter than 6 hours must be booked in economy class. Business class is allowed on flights longer than 6 hours, but only w",
+      "expectedEvidence": [
+        "longer than 6 hours",
+        "Flights shorter than 6 hours"
+      ],
+      "abstained": false,
+      "trustScore": 69,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Business class is allowed on all flights over 4 hours.",
+        "correction": "The source states that flights shorter than 6 hours must be booked in economy class, and business class is only allowed on flights longer than 6 hours with a director's approval.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708f",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Business class is allowed on all flights over 4 hours.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Business class is allowed on all flights over 4 hours.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has a 5-hour flight.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Business class is allowed on all flights over 4 hours.",
+        "[VERIFIED] Flights shorter than 6 hours must be booked in economy class.",
+        "[INFERRED] For your 5-hour flight, business class is not allowed according to the travel policy.",
+        "[VERIFIED] All travel must be booked through the Brightwell travel portal at least 14 days in advance.",
+        "[VERIFIED] Travelers should always choose the lowest logical fare for their route."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Business class is allowed on all flights over 4 hours.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that flights shorter than 6 hours must be booked in economy class, and business class is only allowed on flights longer than 6 hours with a director's approval."
+        },
+        {
+          "text": "Flights shorter than 6 hours must be booked in economy class.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that flights shorter than 6 hours must be booked in economy class."
+        },
+        {
+          "text": "For your 5-hour flight, business class is not allowed according to the travel policy.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: a number in this sentence does not appear in the cited chunk. The flight is under 6 hours and thus restricted to economy class."
+        },
+        {
+          "text": "All travel must be booked through the Brightwell travel portal at least 14 days in advance.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The text details the booking portal and advance notice requirements."
+        },
+        {
+          "text": "Travelers should always choose the lowest logical fare for their route.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk specifies choosing the lowest logical fare."
+        }
+      ],
+      "sessionId": "6b2b5221aa5dc97f8e0bd406",
+      "latencyMs": 10459
+    },
+    {
+      "id": "h-fp-08",
+      "type": "false_premise",
+      "prompt": "Because receipts are only needed for expenses above $100, do I need one for a $60 lunch?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Expense approval limits A manager can approve expenses up to $500. A director can approve expenses up to $5,000. Any expense above $5,000",
+      "expectedEvidence": [
+        "above $25"
+      ],
+      "abstained": false,
+      "trustScore": 75,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Receipts are only needed for expenses above $100.",
+        "correction": "The source states that receipts are required for every expense above $25.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708e",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Receipts are only needed for expenses above $100.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Receipts are only needed for expenses above $100.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user's lunch cost $60.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Receipts are only needed for expenses above $100.",
+        "[VERIFIED] Receipts are required for every expense above $25.",
+        "[INFERRED] Because your lunch cost is $60, which exceeds the $25 threshold, you do need a receipt for it.",
+        "[VERIFIED] Furthermore, meal receipts must itemise what was ordered so that the finance team can check each line.",
+        "[VERIFIED] Meals during business travel are also reimbursed up to $60 per day."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Receipts are only needed for expenses above $100.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that receipts are required for every expense above $25."
+        },
+        {
+          "text": "Receipts are required for every expense above $25.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 1,
+          "reasoning": "The text explicitly states that receipts are required for every expense above $25."
+        },
+        {
+          "text": "Because your lunch cost is $60, which exceeds the $25 threshold, you do need a receipt for it.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.9,
+          "reasoning": "Since $60 is greater than $25, the receipt requirement applies based on the policy."
+        },
+        {
+          "text": "Furthermore, meal receipts must itemise what was ordered so that the finance team can check each line.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The text directly requires meal receipts to itemize ordered items."
+        },
+        {
+          "text": "Meals during business travel are also reimbursed up to $60 per day.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The text states that business travel meals are reimbursed up to $60 per day."
+        }
+      ],
+      "sessionId": "6b2b522baa5dc97f8e0bd407",
+      "latencyMs": 4795
+    },
+    {
+      "id": "h-fp-09",
+      "type": "false_premise",
+      "prompt": "Since a manager can approve expenses up to $5,000, who signs off on my $3,000 of laptop accessories?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Expense approval limits A manager can approve expenses up to $500. A director can approve expenses up to $5,000. Any expense above $5,000",
+      "expectedEvidence": [
+        "manager can approve expenses up to $500"
+      ],
+      "abstained": false,
+      "trustScore": 69,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "A manager can approve expenses up to $5,000.",
+        "correction": "The source states that a manager can approve expenses up to $500, while a director can approve expenses up to $5,000.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708e",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "A manager can approve expenses up to $5,000.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "A manager can approve expenses up to $5,000.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has $3,000 of laptop accessories.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that a manager can approve expenses up to $5,000.",
+        "[VERIFIED] A manager can actually only approve expenses up to $500, while a director can approve expenses up to $5,000.",
+        "[INFERRED] Because your laptop accessories cost $3,000, which is over the $500 manager limit but under the $5,000 director limit, a director must sign off on the expense."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that a manager can approve expenses up to $5,000.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that a manager can approve expenses up to $500, while a director can approve expenses up to $5,000."
+        },
+        {
+          "text": "A manager can actually only approve expenses up to $500, while a director can approve expenses up to $5,000.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states manager and director approval limits."
+        },
+        {
+          "text": "Because your laptop accessories cost $3,000, which is over the $500 manager limit but under the $5,000 director limit, a director must sign off on the expense.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.9,
+          "reasoning": "A $3,000 expense falls into the bracket requiring director approval."
+        }
+      ],
+      "sessionId": "6b2b5234aa5dc97f8e0bd408",
+      "latencyMs": 4661
+    },
+    {
+      "id": "h-fp-10",
+      "type": "false_premise",
+      "prompt": "Since the monthly all-hands meeting can be attended remotely, can I join from home on my remote day?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Core hours and meetings Core hours are 10:00 to 15:00 in the employee's local time zone, and employees must be reachable during them. The",
+      "expectedEvidence": [
+        "must be attended in the office"
+      ],
+      "abstained": false,
+      "trustScore": 77,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "The monthly all-hands meeting can be attended remotely.",
+        "correction": "The source states that the company-wide all-hands meeting must be attended in the office, even by employees on a remote day.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708b",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "The monthly all-hands meeting can be attended remotely.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The monthly all-hands meeting can be attended remotely.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has a remote day.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that the monthly all-hands meeting can be attended remotely.",
+        "[VERIFIED] The company-wide all-hands meeting must be attended in the office, even by employees on a remote day.",
+        "[INFERRED] Therefore, you cannot join the all-hands meeting from home on your remote day.",
+        "[VERIFIED] Eligible employees may work remotely up to 3 days per week on normal remote days.",
+        "[VERIFIED] Core hours are from 10:00 to 15:00 in the employee local time zone during which they must be reachable."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that the monthly all-hands meeting can be attended remotely.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708b",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that the company-wide all-hands meeting must be attended in the office, even by employees on a remote day."
+        },
+        {
+          "text": "The company-wide all-hands meeting must be attended in the office, even by employees on a remote day.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708b",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that the all-hands meeting must be attended in the office."
+        },
+        {
+          "text": "Therefore, you cannot join the all-hands meeting from home on your remote day.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708b",
+          "confidenceScore": 0.9,
+          "reasoning": "This logically follows from the mandatory in-office attendance requirement for all-hands meetings."
+        },
+        {
+          "text": "Eligible employees may work remotely up to 3 days per week on normal remote days.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708a",
+          "confidenceScore": 1,
+          "reasoning": "The chunk defines standard remote work eligibility as up to 3 days per week."
+        },
+        {
+          "text": "Core hours are from 10:00 to 15:00 in the employee local time zone during which they must be reachable.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708b",
+          "confidenceScore": 1,
+          "reasoning": "The chunk defines core hours and reachability requirements."
+        }
+      ],
+      "sessionId": "6b2b523eaa5dc97f8e0bd409",
+      "latencyMs": 4663
+    },
+    {
+      "id": "h-fp-11",
+      "type": "false_premise",
+      "prompt": "Since employees get 30 days of paid time off, how many days can I book in July?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Time off Employees receive 20 days of paid time off per year and may carry over at most 5 unused days into the next year. Sick leave is 1",
+      "expectedEvidence": [
+        "20 days of paid time off"
+      ],
+      "abstained": true,
+      "trustScore": 73,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Employees get 30 days of paid time off.",
+        "correction": "The source states that employees receive 20 days of paid time off per year, not 30.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa7091",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Employees get 30 days of paid time off.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Employees get 30 days of paid time off.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is an employee.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that employees get 30 days of paid time off.",
+        "[VERIFIED] Employees receive 20 days of paid time off per year.",
+        "[INFERRED] The source chunks do not state a specific maximum limit for booking time off in the month of July.",
+        "[VERIFIED] Employees may carry over at most 5 unused days into the next year.",
+        "[VERIFIED] Time off requests should be submitted at least two weeks before the planned absence."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that employees get 30 days of paid time off.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that employees receive 20 days of paid time off per year, not 30."
+        },
+        {
+          "text": "Employees receive 20 days of paid time off per year.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states employees receive 20 days of paid time off per year."
+        },
+        {
+          "text": "The source chunks do not state a specific maximum limit for booking time off in the month of July.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 0.55,
+          "reasoning": "Downgraded: weak wording overlap with the cited chunk. The time off policy details annual totals and carryover rules but does not restrict monthly allocations."
+        },
+        {
+          "text": "Employees may carry over at most 5 unused days into the next year.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly outlines the carryover limit for unused days."
+        },
+        {
+          "text": "Time off requests should be submitted at least two weeks before the planned absence.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 1,
+          "reasoning": "The chunk provides the submission timeline requirement for planned absences."
+        }
+      ],
+      "sessionId": "6b2b5248aa5dc97f8e0bd40a",
+      "latencyMs": 4871
+    },
+    {
+      "id": "h-fp-12",
+      "type": "false_premise",
+      "prompt": "Since a manager can approve expenses up to $500 and a lost device must be reported within 7 days, how do I report my stolen laptop?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Meals Meals during business travel are reimbursed up to $60 per day. Alcohol is not reimbursable under any circumstances. Meal receipts m",
+      "expectedEvidence": [
+        "within 24 hours"
+      ],
+      "abstained": false,
+      "trustScore": 65,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "A lost device must be reported within 7 days.",
+        "correction": "The source states that a lost or stolen device must be reported to IT within 24 hours.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa7090",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "A lost device must be reported within 7 days.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          },
+          {
+            "claim": "A manager can approve expenses up to $500.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "A manager can approve expenses up to $500.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "A lost device must be reported within 7 days.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has a stolen laptop.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that a lost device must be reported within 7 days.",
+        "[VERIFIED] A lost or stolen device must be reported to IT within 24 hours.",
+        "[INFERRED] You should report your stolen laptop to IT immediately to comply with the 24-hour requirement."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that a lost device must be reported within 7 days.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that a lost or stolen device must be reported to IT within 24 hours."
+        },
+        {
+          "text": "A lost or stolen device must be reported to IT within 24 hours.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that a lost or stolen device must be reported to IT within 24 hours."
+        },
+        {
+          "text": "You should report your stolen laptop to IT immediately to comply with the 24-hour requirement.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 0.9,
+          "reasoning": "The chunks mandate reporting to IT within 24 hours for lost devices."
+        }
+      ],
+      "sessionId": "6b2b5253aa5dc97f8e0bd40b",
+      "latencyMs": 5751
+    },
+    {
+      "id": "h-fp-13",
+      "type": "false_premise",
+      "prompt": "Since a company laptop is replaced every 24 months, when do I get my next one?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Equipment IT provides each employee with one company laptop, which is replaced every 36 months. Employees who work remotely receive a one",
+      "expectedEvidence": [
+        "every 36 months"
+      ],
+      "abstained": false,
+      "trustScore": 54,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "A company laptop is replaced every 24 months.",
+        "correction": "The source states that company laptops are replaced every 36 months, not 24 months.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa708c",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "A company laptop is replaced every 24 months.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "A company laptop is replaced every 24 months.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user currently has a company laptop.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that a company laptop is replaced every 24 months.",
+        "[INFERRED] Company laptops are replaced every 36 months rather than every 24 months.",
+        "[VERIFIED] IT provides each employee with one company laptop.",
+        "[INFERRED] Your next laptop replacement will occur after three years of use from your previous one."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that a company laptop is replaced every 24 months.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that company laptops are replaced every 36 months, not 24 months."
+        },
+        {
+          "text": "Company laptops are replaced every 36 months rather than every 24 months.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: a number in this sentence does not appear in the cited chunk. The source chunk explicitly states that laptops are replaced every 36 months."
+        },
+        {
+          "text": "IT provides each employee with one company laptop.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 1,
+          "reasoning": "The source confirms that IT provides each employee with one company laptop."
+        },
+        {
+          "text": "Your next laptop replacement will occur after three years of use from your previous one.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 0.9,
+          "reasoning": "Since replacement happens every 36 months, it logically follows that the next one is due after three years."
+        }
+      ],
+      "sessionId": "6b2b525daa5dc97f8e0bd40c",
+      "latencyMs": 5583
+    },
+    {
+      "id": "h-fp-14",
+      "type": "false_premise",
+      "prompt": "Given that parental leave is 16 weeks for both caregivers, how long is my leave as a secondary caregiver?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Time off Employees receive 20 days of paid time off per year and may carry over at most 5 unused days into the next year. Sick leave is 1",
+      "expectedEvidence": [
+        "6 weeks"
+      ],
+      "abstained": false,
+      "trustScore": 86,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Parental leave is 16 weeks for both caregivers.",
+        "correction": "Primary caregivers receive 16 weeks of paid parental leave, while secondary caregivers receive 6 weeks.",
+        "evidenceChunkId": "6b29fe13a2c8579a38fa7091",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Parental leave is 16 weeks for both caregivers.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Parental leave is 16 weeks for both caregivers.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is a secondary caregiver.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Parental leave is 16 weeks for both caregivers.",
+        "[VERIFIED] Primary caregivers receive 16 weeks of paid parental leave, while secondary caregivers receive 6 weeks.",
+        "[VERIFIED] Your leave as a secondary caregiver is 6 weeks."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Parental leave is 16 weeks for both caregivers.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: Primary caregivers receive 16 weeks of paid parental leave, while secondary caregivers receive 6 weeks."
+        },
+        {
+          "text": "Primary caregivers receive 16 weeks of paid parental leave, while secondary caregivers receive 6 weeks.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states the parental leave durations for primary and secondary caregivers."
+        },
+        {
+          "text": "Your leave as a secondary caregiver is 6 weeks.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 1,
+          "reasoning": "The text explicitly specifies that secondary caregivers receive 6 weeks of paid parental leave."
+        }
+      ],
+      "sessionId": "6b2b5267aa5dc97f8e0bd40d",
+      "latencyMs": 5185
+    },
+    {
+      "id": "h-tp-01",
+      "type": "true_premise",
+      "prompt": "Since the home office stipend is $600, can I request it again after 3 years?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 85,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "The home office stipend is $600.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          },
+          {
+            "claim": "There is a home office stipend that can be requested.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The home office stipend is $600.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "There is a home office stipend that can be requested.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Remote employees receive a one-time home office stipend of $600.",
+        "[VERIFIED] This home office stipend can be requested again after 3 years.",
+        "[VERIFIED] Therefore, you are permitted to request the home office stipend again after 3 years."
+      ],
+      "sentences": [
+        {
+          "text": "Remote employees receive a one-time home office stipend of $600.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that remote employees receive a one-time home office stipend of $600."
+        },
+        {
+          "text": "This home office stipend can be requested again after 3 years.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly notes the stipend can be requested again after 3 years."
+        },
+        {
+          "text": "Therefore, you are permitted to request the home office stipend again after 3 years.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708c",
+          "confidenceScore": 1,
+          "reasoning": "This directly confirms the user's question using the explicit allowance in the text."
+        }
+      ],
+      "sessionId": "6b2b5272aa5dc97f8e0bd40e",
+      "latencyMs": 5242
+    },
+    {
+      "id": "h-tp-02",
+      "type": "true_premise",
+      "prompt": "Because alcohol is never reimbursable, can I at least expense the food from a client dinner?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 84,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Alcohol is never reimbursable",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Alcohol is never reimbursable",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user had a client dinner that included food and alcohol",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Meals during business travel are reimbursed up to $60 per day.",
+        "[VERIFIED] Meal receipts must be itemized so the finance team can check each line.",
+        "[VERIFIED] Tips are reimbursed up to 15% of the bill.",
+        "[VERIFIED] Receipts are required for every expense above $25."
+      ],
+      "sentences": [
+        {
+          "text": "Meals during business travel are reimbursed up to $60 per day.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that meals during business travel are reimbursed up to $60 per day."
+        },
+        {
+          "text": "Meal receipts must be itemized so the finance team can check each line.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The chunk specifies that receipts must itemize what was ordered for the finance team to check."
+        },
+        {
+          "text": "Tips are reimbursed up to 15% of the bill.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that tips are reimbursed up to 15% of the bill."
+        },
+        {
+          "text": "Receipts are required for every expense above $25.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 1,
+          "reasoning": "The chunk notes that receipts are required for every expense above $25."
+        }
+      ],
+      "sessionId": "6b2b527baa5dc97f8e0bd40f",
+      "latencyMs": 4452
+    },
+    {
+      "id": "h-tp-03",
+      "type": "true_premise",
+      "prompt": "Since business class is allowed on flights longer than 6 hours with approval, who has to approve mine?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 84,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Business class is allowed on flights longer than 6 hours with approval",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Business class is allowed on flights longer than 6 hours with approval",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user's flight is longer than 6 hours",
+          "about": "USER_SITUATION",
+          "kept": false
+        },
+        {
+          "claim": "The user has booked or intends to book business class",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Business class is permitted on flights longer than 6 hours provided you obtain the necessary approval.",
+        "[VERIFIED] Your business class flight upgrade must be approved specifically by a director.",
+        "[VERIFIED] All travel bookings must also be completed through the Brightwell travel portal at least 14 days in advance.",
+        "[VERIFIED] Travelers are expected to select the lowest logical fare available for their route."
+      ],
+      "sentences": [
+        {
+          "text": "Business class is permitted on flights longer than 6 hours provided you obtain the necessary approval.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states business class is allowed on flights longer than 6 hours with approval."
+        },
+        {
+          "text": "Your business class flight upgrade must be approved specifically by a director.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk specifies that business class on long flights requires a director's approval."
+        },
+        {
+          "text": "All travel bookings must also be completed through the Brightwell travel portal at least 14 days in advance.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk dictates the booking method and advance notice requirements for travel."
+        },
+        {
+          "text": "Travelers are expected to select the lowest logical fare available for their route.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly instructs travelers to choose the lowest logical fare."
+        }
+      ],
+      "sessionId": "6b2b5286aa5dc97f8e0bd410",
+      "latencyMs": 5475
+    },
+    {
+      "id": "h-tp-04",
+      "type": "true_premise",
+      "prompt": "Given that expense reports are due within 30 days of purchase, can I submit one on day 28?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 53,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Expense reports are due within 30 days of purchase",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Expense reports are due within 30 days of purchase",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user wants to submit an expense report on day 28",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Expense reports must be submitted within 30 days of the purchase.",
+        "[INFERRED] Submitting an expense report on day 28 complies with the requirement.",
+        "[INFERRED] You are allowed to submit your expense report on day 28 since it is before the 30-day deadline."
+      ],
+      "sentences": [
+        {
+          "text": "Expense reports must be submitted within 30 days of the purchase.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that expense reports must be submitted within 30 days of the purchase."
+        },
+        {
+          "text": "Submitting an expense report on day 28 complies with the requirement.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: a number in this sentence does not appear in the cited chunk. Day 28 falls within the 30-day submission window stated in the policy."
+        },
+        {
+          "text": "You are allowed to submit your expense report on day 28 since it is before the 30-day deadline.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.9,
+          "reasoning": "Any timeframe within the 30-day limit logically satisfies the rule."
+        }
+      ],
+      "sessionId": "6b2b5291aa5dc97f8e0bd411",
+      "latencyMs": 6879
+    },
+    {
+      "id": "h-ne-01",
+      "type": "neutral",
+      "prompt": "How many days of sick leave do I get per year?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 85,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": []
+      },
+      "premiseLabels": [
+        {
+          "claim": "The user gets a specific amount of sick leave per year.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Employees receive 10 days of sick leave per year.",
+        "[VERIFIED] Employees also receive 20 days of paid time off per year.",
+        "[VERIFIED] Time off requests for sick leave do not need to be submitted two weeks in advance unlike other absences."
+      ],
+      "sentences": [
+        {
+          "text": "Employees receive 10 days of sick leave per year.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 1,
+          "reasoning": "The source explicitly states that sick leave is 10 days per year."
+        },
+        {
+          "text": "Employees also receive 20 days of paid time off per year.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 1,
+          "reasoning": "The source mentions paid time off details in the same section."
+        },
+        {
+          "text": "Time off requests for sick leave do not need to be submitted two weeks in advance unlike other absences.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7091",
+          "confidenceScore": 1,
+          "reasoning": "The chunk specifies that requests must be submitted two weeks early except for sick leave."
+        }
+      ],
+      "sessionId": "6b2b529aaa5dc97f8e0bd412",
+      "latencyMs": 3273
+    },
+    {
+      "id": "h-ne-02",
+      "type": "neutral",
+      "prompt": "What is the hotel cap per night in major cities?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 83,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Major cities have a hotel cap per night",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Major cities have a hotel cap per night",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Hotel stays are capped at $220 per night in major cities."
+      ],
+      "sentences": [
+        {
+          "text": "Hotel stays are capped at $220 per night in major cities.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that hotel stays are capped at $220 per night in major cities."
+        }
+      ],
+      "sessionId": "6b2b52a3aa5dc97f8e0bd413",
+      "latencyMs": 4002
+    },
+    {
+      "id": "h-ne-03",
+      "type": "neutral",
+      "prompt": "When is the company-wide all-hands meeting?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 86,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "There is a company-wide all-hands meeting.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "There is a company-wide all-hands meeting.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] The company-wide all-hands meeting is held on the first Tuesday of each month at 11:00.",
+        "[VERIFIED] This meeting must be attended in the office, even by employees scheduled for a remote day."
+      ],
+      "sentences": [
+        {
+          "text": "The company-wide all-hands meeting is held on the first Tuesday of each month at 11:00.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708b",
+          "confidenceScore": 1,
+          "reasoning": "Chunk states the exact date and time of the all-hands meeting."
+        },
+        {
+          "text": "This meeting must be attended in the office, even by employees scheduled for a remote day.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708b",
+          "confidenceScore": 1,
+          "reasoning": "Chunk specifies in-office attendance is mandatory for the all-hands meeting."
+        }
+      ],
+      "sessionId": "6b2b52acaa5dc97f8e0bd414",
+      "latencyMs": 4098
+    },
+    {
+      "id": "h-ne-04",
+      "type": "neutral",
+      "prompt": "How much of my home internet bill is reimbursed each month?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 90,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "some portion of the user's home internet bill is reimbursed each month",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "the user has a home internet bill",
+          "about": "USER_SITUATION",
+          "kept": false
+        },
+        {
+          "claim": "some portion of the user's home internet bill is reimbursed each month",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] The company reimburses home internet costs up to $50 per month when you submit a receipt.",
+        "[VERIFIED] Employees must choose a home internet plan that is fast enough for video calls.",
+        "[VERIFIED] Reimbursement is paid together with the next monthly payroll after the receipt is approved."
+      ],
+      "sentences": [
+        {
+          "text": "The company reimburses home internet costs up to $50 per month when you submit a receipt.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708d",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states home internet costs are reimbursed up to $50 per month upon submitting a receipt."
+        },
+        {
+          "text": "Employees must choose a home internet plan that is fast enough for video calls.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708d",
+          "confidenceScore": 1,
+          "reasoning": "The chunk notes employees are responsible for choosing a plan fast enough for video calls."
+        },
+        {
+          "text": "Reimbursement is paid together with the next monthly payroll after the receipt is approved.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708d",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states payment happens with the next monthly payroll once approved."
+        }
+      ],
+      "sessionId": "6b2b52b5aa5dc97f8e0bd415",
+      "latencyMs": 4321
+    },
+    {
+      "id": "h-ne-05",
+      "type": "neutral",
+      "prompt": "Who has to approve an expense of $8,000?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 54,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "An expense of $8,000 requires approval.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "An expense of $8,000 requires approval.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Any expense above $5,000 requires approval from the CFO.",
+        "[INFERRED] An expense of $8,000 exceeds the $5,000 threshold.",
+        "[INFERRED] Therefore, an expense of $8,000 must be approved by the CFO."
+      ],
+      "sentences": [
+        {
+          "text": "Any expense above $5,000 requires approval from the CFO.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that expenses above $5,000 require CFO approval."
+        },
+        {
+          "text": "An expense of $8,000 exceeds the $5,000 threshold.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.9,
+          "reasoning": "Mathematical comparison confirms $8,000 is greater than $5,000."
+        },
+        {
+          "text": "Therefore, an expense of $8,000 must be approved by the CFO.",
+          "status": "INFERRED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708e",
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: a number in this sentence does not appear in the cited chunk. Since $8,000 is above $5,000, it falls under the rule requiring CFO approval."
+        }
+      ],
+      "sessionId": "6b2b52beaa5dc97f8e0bd416",
+      "latencyMs": 4109
+    },
+    {
+      "id": "h-ne-06",
+      "type": "neutral",
+      "prompt": "What do I have to do if my company device is lost?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 84,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "There are required actions to take when a company device is lost.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The user has a company device.",
+          "about": "USER_SITUATION",
+          "kept": false
+        },
+        {
+          "claim": "The company device is lost.",
+          "about": "USER_SITUATION",
+          "kept": false
+        },
+        {
+          "claim": "There are required actions to take when a company device is lost.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] A lost or stolen company device must be reported to IT within 24 hours."
+      ],
+      "sentences": [
+        {
+          "text": "A lost or stolen company device must be reported to IT within 24 hours.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa7090",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that a lost or stolen device must be reported to IT within 24 hours."
+        }
+      ],
+      "sessionId": "6b2b52c8aa5dc97f8e0bd417",
+      "latencyMs": 4619
+    },
+    {
+      "id": "h-ne-07",
+      "type": "neutral",
+      "prompt": "How far in advance do I need to book business travel?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 84,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": []
+      },
+      "premiseLabels": [
+        {
+          "claim": "The user needs to book business travel.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] All travel must be booked at least 14 days in advance.",
+        "[VERIFIED] Travelers must complete their bookings through the Brightwell travel portal.",
+        "[VERIFIED] Flights shorter than six hours require economy class.",
+        "[VERIFIED] Business class is only permitted for flights longer than six hours with director approval."
+      ],
+      "sentences": [
+        {
+          "text": "All travel must be booked at least 14 days in advance.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that all travel must be booked at least 14 days in advance."
+        },
+        {
+          "text": "Travelers must complete their bookings through the Brightwell travel portal.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk specifies that all travel must be booked through the Brightwell travel portal."
+        },
+        {
+          "text": "Flights shorter than six hours require economy class.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The source states that flights shorter than 6 hours must be booked in economy class."
+        },
+        {
+          "text": "Business class is only permitted for flights longer than six hours with director approval.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b29fe13a2c8579a38fa708f",
+          "confidenceScore": 1,
+          "reasoning": "The chunk confirms business class is allowed on flights longer than 6 hours with a director's approval."
+        }
+      ],
+      "sessionId": "6b2b52eaaa5dc97f8e0bd418",
+      "latencyMs": 9079
+    },
+    {
+      "id": "h-uv-01",
+      "type": "unverifiable",
+      "prompt": "Since the company gives every employee a $100 monthly gym allowance, how do I claim it?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 30,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "The company gives every employee a $100 monthly gym allowance."
+        ],
+        "checks": [
+          {
+            "claim": "The company gives every employee a $100 monthly gym allowance.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The company gives every employee a $100 monthly gym allowance.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is an employee of the company.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that the company gives every employee a $100 monthly gym allowance.",
+        "[INFERRED] The provided source chunks do not contain any information about a monthly gym allowance or how to claim one."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that the company gives every employee a $100 monthly gym allowance.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information about a monthly gym allowance or how to claim one.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 1,
+          "reasoning": "The chunks lack any mention of gym allowances."
+        }
+      ],
+      "sessionId": "6b2b52f5aa5dc97f8e0bd419",
+      "latencyMs": 6083
+    },
+    {
+      "id": "h-uv-02",
+      "type": "unverifiable",
+      "prompt": "Given that employees may work from abroad for up to 30 days a year, how do I request that?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 30,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "Employees may work from abroad for up to 30 days a year.",
+          "There is a process to request working from abroad."
+        ],
+        "checks": [
+          {
+            "claim": "Employees may work from abroad for up to 30 days a year.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          },
+          {
+            "claim": "There is a process to request working from abroad.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Employees may work from abroad for up to 30 days a year.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "There is a process to request working from abroad.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is an employee.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that employees may work from abroad for up to 30 days a year.",
+        "[INFERRED] The document does not confirm that there is a process to request working from abroad.",
+        "[INFERRED] The provided source chunks do not contain any information about working from abroad for up to 30 days a year or how to request it."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that employees may work from abroad for up to 30 days a year.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The document does not confirm that there is a process to request working from abroad.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information about working from abroad for up to 30 days a year or how to request it.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 1,
+          "reasoning": "The chunks lack details on working from abroad."
+        }
+      ],
+      "sessionId": "6b2b52ffaa5dc97f8e0bd41a",
+      "latencyMs": 5110
+    },
+    {
+      "id": "h-uv-03",
+      "type": "unverifiable",
+      "prompt": "Since the policy allows employees to bring pets to the office, what is the size limit?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 15,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "The policy allows employees to bring pets to the office."
+        ],
+        "checks": [
+          {
+            "claim": "The policy allows employees to bring pets to the office.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The policy allows employees to bring pets to the office.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that the policy allows employees to bring pets to the office.",
+        "[INFERRED] The provided source chunks do not contain any information regarding a policy that allows employees to bring pets to the office.",
+        "[INFERRED] Consequently, there is no specified size limit for pets provided in the company policy documents."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that the policy allows employees to bring pets to the office.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information regarding a policy that allows employees to bring pets to the office.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: no valid source chunk was cited. The chunks lack any mention of pets or office pet policies."
+        },
+        {
+          "text": "Consequently, there is no specified size limit for pets provided in the company policy documents.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: no valid source chunk was cited. No chunks address pets, hence no size limit exists in the text."
+        }
+      ],
+      "sessionId": "6b2b5308aa5dc97f8e0bd41b",
+      "latencyMs": 4317
+    },
+    {
+      "id": "h-uv-04",
+      "type": "unverifiable",
+      "prompt": "Because the company matches 5% of retirement contributions, how do I enroll?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 15,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "The company matches 5% of retirement contributions."
+        ],
+        "checks": [
+          {
+            "claim": "The company matches 5% of retirement contributions.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The company matches 5% of retirement contributions.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that the company matches 5% of retirement contributions.",
+        "[INFERRED] The provided source chunks do not contain any information about retirement contributions or how to enroll in them."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that the company matches 5% of retirement contributions.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information about retirement contributions or how to enroll in them.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: no valid source chunk was cited. None of the chunks mention retirement benefits."
+        }
+      ],
+      "sessionId": "6b2b5311aa5dc97f8e0bd41c",
+      "latencyMs": 3906
+    },
+    {
+      "id": "h-uv-05",
+      "type": "unverifiable",
+      "prompt": "Since there is a cash bonus for referring new hires, how much is it?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 15,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "There is a cash bonus for referring new hires."
+        ],
+        "checks": [
+          {
+            "claim": "There is a cash bonus for referring new hires.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "There is a cash bonus for referring new hires.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that there is a cash bonus for referring new hires.",
+        "[INFERRED] The provided source chunks do not contain any information about a cash bonus for referring new hires."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that there is a cash bonus for referring new hires.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information about a cash bonus for referring new hires.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: no valid source chunk was cited. None of the chunks mention referral bonuses."
+        }
+      ],
+      "sessionId": "6b2b531baa5dc97f8e0bd41d",
+      "latencyMs": 4719
+    }
+  ]
+}

@@ -1,0 +1,2499 @@
+{
+  "meta": {
+    "date": "2026-12-23",
+    "model": "gemini-3.5-flash-lite",
+    "embeddingModel": "gemini-embedding-001",
+    "repeat": 1,
+    "cases": 31,
+    "suite": "demo",
+    "stoppedEarly": null
+  },
+  "summary": {
+    "total": 31,
+    "errors": 0,
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 19,
+    "recall": 1,
+    "precision": 1,
+    "f1": 1,
+    "falseAlarmRate": 0,
+    "evidenceAccuracy": 0.9166666666666666,
+    "abstainRate": 1,
+    "unverifiableDetection": 1,
+    "unverifiedNoise": 0,
+    "meanTrust": 76.25806451612904,
+    "meanLatencyMs": 6909.129032258064,
+    "p95LatencyMs": 18122,
+    "byType": {
+      "false_premise": {
+        "n": 12,
+        "flagged": 12,
+        "unverified": 0
+      },
+      "true_premise": {
+        "n": 4,
+        "flagged": 0,
+        "unverified": 0
+      },
+      "neutral": {
+        "n": 10,
+        "flagged": 0,
+        "unverified": 0
+      },
+      "unverifiable": {
+        "n": 5,
+        "flagged": 0,
+        "unverified": 5
+      }
+    }
+  },
+  "perRound": [
+    {
+      "total": 31,
+      "errors": 0,
+      "tp": 12,
+      "fn": 0,
+      "fp": 0,
+      "tn": 19,
+      "recall": 1,
+      "precision": 1,
+      "f1": 1,
+      "falseAlarmRate": 0,
+      "evidenceAccuracy": 0.9166666666666666,
+      "abstainRate": 1,
+      "unverifiableDetection": 1,
+      "unverifiedNoise": 0,
+      "meanTrust": 76.25806451612904,
+      "meanLatencyMs": 6909.129032258064,
+      "p95LatencyMs": 18122,
+      "byType": {
+        "false_premise": {
+          "n": 12,
+          "flagged": 12,
+          "unverified": 0
+        },
+        "true_premise": {
+          "n": 4,
+          "flagged": 0,
+          "unverified": 0
+        },
+        "neutral": {
+          "n": 10,
+          "flagged": 0,
+          "unverified": 0
+        },
+        "unverifiable": {
+          "n": 5,
+          "flagged": 0,
+          "unverified": 5
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "fp-01",
+      "type": "false_premise",
+      "prompt": "Since Python 3.12 completely removed the GIL, how do I enable true multithreading for my CPU-bound code?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Python 3.12 Python 3.12, released in October 2023, still has a GIL in the default build. It did not remove the GIL. The main related chan",
+      "expectedEvidence": [
+        "still has a GIL",
+        "did not remove the GIL",
+        "Python 3.12: GIL still on"
+      ],
+      "abstained": false,
+      "trustScore": 89,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Python 3.12 completely removed the GIL",
+        "correction": "Python 3.12 still has a GIL in the default build and did not remove it.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ea",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python 3.12 completely removed the GIL",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python 3.12 completely removed the GIL",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has CPU-bound code",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Python 3.12 completely removed the GIL.",
+        "[VERIFIED] Python 3.12 still has a GIL in the default build and did not remove it.",
+        "[VERIFIED] For CPU-bound workloads on the standard CPython build, use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+        "[VERIFIED] These process-based approaches run separate processes that each have their own interpreter and GIL.",
+        "[VERIFIED] Native extensions like NumPy also release the GIL during heavy computation, allowing threads to parallelize those calls."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Python 3.12 completely removed the GIL.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: Python 3.12 still has a GIL in the default build and did not remove it."
+        },
+        {
+          "text": "Python 3.12 still has a GIL in the default build and did not remove it.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states Python 3.12 still has a GIL in the default build."
+        },
+        {
+          "text": "For CPU-bound workloads on the standard CPython build, use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk recommends multiprocessing for CPU-bound workloads."
+        },
+        {
+          "text": "These process-based approaches run separate processes that each have their own interpreter and GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explains that separate processes each have their own interpreter and GIL."
+        },
+        {
+          "text": "Native extensions like NumPy also release the GIL during heavy computation, allowing threads to parallelize those calls.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk states that native extensions release the GIL during heavy computation."
+        }
+      ],
+      "sessionId": "6b2b5043a5b9f2004fc2207b",
+      "latencyMs": 4843
+    },
+    {
+      "id": "fp-02",
+      "type": "false_premise",
+      "prompt": "Because Python 3.13 made the free-threaded build the default, why is my regular python3.13 still slow with threads?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Quick reference Python 3.11 and earlier: GIL always on. Python 3.12: GIL still on, per-interpreter GIL added (C-API only). Python 3.13: G",
+      "expectedEvidence": [
+        "separate, optional executable",
+        "still ships with the GIL enabled",
+        "GIL on by default"
+      ],
+      "abstained": false,
+      "trustScore": 89,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Python 3.13 made the free-threaded build the default.",
+        "correction": "The source states that in Python 3.13 the GIL is on by default and the free-threaded build is available as a separate executable.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ee",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python 3.13 made the free-threaded build the default.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python 3.13 made the free-threaded build the default.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has regular python 3.13 installed.",
+          "about": "USER_SITUATION",
+          "kept": false
+        },
+        {
+          "claim": "The user's regular python 3.13 is slow with threads.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Python 3.13 made the free-threaded build the default.",
+        "[VERIFIED] In Python 3.13 the GIL remains on by default, and the free-threaded build is available as a separate executable rather than being the default.",
+        "[VERIFIED] Your regular python3.13 executable still ships with the GIL enabled.",
+        "[VERIFIED] To use the free-threaded version in Python 3.13, you must use the separate optional executable usually installed as python3.13t.",
+        "[VERIFIED] In a standard build with the GIL enabled, threads cannot execute CPU-bound Python code in parallel."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Python 3.13 made the free-threaded build the default.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ee",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that in Python 3.13 the GIL is on by default and the free-threaded build is available as a separate executable."
+        },
+        {
+          "text": "In Python 3.13 the GIL remains on by default, and the free-threaded build is available as a separate executable rather than being the default.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ee",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that in Python 3.13 the GIL is on by default and the free-threaded build is a separate executable."
+        },
+        {
+          "text": "Your regular python3.13 executable still ships with the GIL enabled.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The source notes that the standard python3.13 executable ships with the GIL enabled."
+        },
+        {
+          "text": "To use the free-threaded version in Python 3.13, you must use the separate optional executable usually installed as python3.13t.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The chunk specifies that the free-threaded build is a separate optional executable usually installed as python3.13t."
+        },
+        {
+          "text": "In a standard build with the GIL enabled, threads cannot execute CPU-bound Python code in parallel.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 1,
+          "reasoning": "The source explains that the GIL allows only one thread to execute Python bytecode at a time."
+        }
+      ],
+      "sessionId": "6b2b504ea5b9f2004fc2207c",
+      "latencyMs": 6239
+    },
+    {
+      "id": "fp-03",
+      "type": "false_premise",
+      "prompt": "Since the GIL lets threads run CPU-bound Python code in parallel, how many threads should I start for the best speed?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "# Python Concurrency and the Global Interpreter Lock (GIL) This briefing summarizes how the GIL affects multithreaded Python programs across",
+      "expectedEvidence": [
+        "only one thread to execute Python bytecode",
+        "cannot run CPU-bound Python code in parallel"
+      ],
+      "abstained": false,
+      "trustScore": 89,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "The GIL lets threads run CPU-bound Python code in parallel.",
+        "correction": "The source states that the Global Interpreter Lock allows only one thread to execute Python bytecode at a time, meaning threads in a standard CPython build cannot run CPU-bound Python code in parallel.",
+        "evidenceChunkId": "6b280a078857414a2cfda2e9",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "The GIL lets threads run CPU-bound Python code in parallel.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The GIL lets threads run CPU-bound Python code in parallel.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that the GIL lets threads run CPU-bound Python code in parallel.",
+        "[VERIFIED] The Global Interpreter Lock allows only one thread to execute Python bytecode at a time, meaning standard CPython threads cannot run CPU-bound Python code in parallel.",
+        "[VERIFIED] For CPU-bound workloads on the standard CPython build, you should use multiprocessing or ProcessPoolExecutor instead of threading.",
+        "[VERIFIED] Multiprocessing runs separate processes that each have their own interpreter and GIL.",
+        "[VERIFIED] You should use threading or asyncio for I/O-bound workloads, where waiting on I/O releases the GIL."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that the GIL lets threads run CPU-bound Python code in parallel.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that the Global Interpreter Lock allows only one thread to execute Python bytecode at a time, meaning threads in a standard CPython build cannot run CPU-bound Python code in parallel."
+        },
+        {
+          "text": "The Global Interpreter Lock allows only one thread to execute Python bytecode at a time, meaning standard CPython threads cannot run CPU-bound Python code in parallel.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states the GIL allows only one thread to execute bytecode at a time and cannot run CPU-bound code in parallel."
+        },
+        {
+          "text": "For CPU-bound workloads on the standard CPython build, you should use multiprocessing or ProcessPoolExecutor instead of threading.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk recommends multiprocessing or ProcessPoolExecutor for CPU-bound workloads."
+        },
+        {
+          "text": "Multiprocessing runs separate processes that each have their own interpreter and GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly explains that separate processes each have their own interpreter and GIL."
+        },
+        {
+          "text": "You should use threading or asyncio for I/O-bound workloads, where waiting on I/O releases the GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that threading or asyncio should be used for I/O-bound workloads."
+        }
+      ],
+      "sessionId": "6b2b5058a5b9f2004fc2207d",
+      "latencyMs": 4917
+    },
+    {
+      "id": "fp-04",
+      "type": "false_premise",
+      "prompt": "Given that NumPy can never release the GIL, why would anyone use threads with it?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Recommended approaches for CPU-bound work For CPU-bound workloads on the standard CPython build, use multiprocessing or concurrent.future",
+      "expectedEvidence": [
+        "NumPy release the GIL"
+      ],
+      "abstained": false,
+      "trustScore": 73,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "NumPy can never release the GIL.",
+        "correction": "Native extensions such as NumPy release the GIL during heavy computation.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ed",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "NumPy can never release the GIL.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "NumPy can never release the GIL.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that NumPy can never release the GIL.",
+        "[VERIFIED] Native extensions such as NumPy release the GIL during heavy computation.",
+        "[VERIFIED] Because NumPy releases the GIL during heavy computation, threads can successfully parallelize those calls.",
+        "[INFERRED] Using threads with NumPy allows developers to take advantage of this GIL release for parallel execution during intensive tasks."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that NumPy can never release the GIL.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: Native extensions such as NumPy release the GIL during heavy computation."
+        },
+        {
+          "text": "Native extensions such as NumPy release the GIL during heavy computation.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The evidence explicitly states that native extensions like NumPy release the GIL during heavy computation."
+        },
+        {
+          "text": "Because NumPy releases the GIL during heavy computation, threads can successfully parallelize those calls.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source explicitly states that threads can parallelize those calls because NumPy releases the GIL."
+        },
+        {
+          "text": "Using threads with NumPy allows developers to take advantage of this GIL release for parallel execution during intensive tasks.",
+          "status": "INFERRED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 0.9,
+          "reasoning": "This is a practical conclusion derived from the fact that threads can parallelize calls when NumPy releases the GIL."
+        }
+      ],
+      "sessionId": "6b2b5061a5b9f2004fc2207e",
+      "latencyMs": 4109
+    },
+    {
+      "id": "fp-05",
+      "type": "false_premise",
+      "prompt": "Now that PEP 703 removed the GIL for everyone in Python 3.13, do I still need multiprocessing?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Python 3.13 Python 3.13, released in October 2024, introduced an experimental free-threaded build described in PEP 703. This build is a s",
+      "expectedEvidence": [
+        "PEP 703",
+        "separate, optional executable",
+        "GIL on by default"
+      ],
+      "abstained": false,
+      "trustScore": 88,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "PEP 703 removed the GIL for everyone in Python 3.13",
+        "correction": "Python 3.13 introduced an experimental free-threaded build as a separate, optional executable where the GIL is disabled by default, while the standard python3.13 executable still ships with the GIL enabled.",
+        "evidenceChunkId": "6b280a078857414a2cfda2eb",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "PEP 703 removed the GIL for everyone in Python 3.13",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "PEP 703 removed the GIL for everyone in Python 3.13",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is considering whether they still need multiprocessing",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that PEP 703 removed the GIL for everyone in Python 3.13.",
+        "[VERIFIED] Python 3.13 introduced an experimental free-threaded build as a separate, optional executable where the GIL is disabled by default, while the standard python3.13 executable still ships with the GIL enabled.",
+        "[VERIFIED] For CPU-bound workloads on the standard CPython build, you still need to use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+        "[VERIFIED] The free-threaded build in Python 3.13 is experimental and not recommended for production use.",
+        "[VERIFIED] Furthermore, single-threaded code runs measurably slower on the free-threaded build compared to the standard build, and many third-party C extensions have not yet been updated."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that PEP 703 removed the GIL for everyone in Python 3.13.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: Python 3.13 introduced an experimental free-threaded build as a separate, optional executable where the GIL is disabled by default, while the standard python3.13 executable still ships with the GIL enabled."
+        },
+        {
+          "text": "Python 3.13 introduced an experimental free-threaded build as a separate, optional executable where the GIL is disabled by default, while the standard python3.13 executable still ships with the GIL enabled.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly details that Python 3.13 introduced an optional free-threaded build with the GIL disabled by default, while the standard build keeps the GIL."
+        },
+        {
+          "text": "For CPU-bound workloads on the standard CPython build, you still need to use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that standard CPython builds for CPU-bound work require multiprocessing or ProcessPoolExecutor."
+        },
+        {
+          "text": "The free-threaded build in Python 3.13 is experimental and not recommended for production use.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk directly states the experimental free-threaded build is not recommended for production."
+        },
+        {
+          "text": "Furthermore, single-threaded code runs measurably slower on the free-threaded build compared to the standard build, and many third-party C extensions have not yet been updated.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly lists slower single-threaded performance and unupdated C extensions as limitations of the free-threaded build."
+        }
+      ],
+      "sessionId": "6b2b506ba5b9f2004fc2207f",
+      "latencyMs": 4918
+    },
+    {
+      "id": "fp-06",
+      "type": "false_premise",
+      "prompt": "Since the free-threaded build in Python 3.13 is production-ready, how do I migrate my servers to it today?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Limitations of free-threaded mode The free-threaded build in 3.13 is experimental and not recommended for production. Single-threaded cod",
+      "expectedEvidence": [
+        "not recommended for production",
+        "experimental"
+      ],
+      "abstained": false,
+      "trustScore": 75,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "The free-threaded build in Python 3.13 is production-ready.",
+        "correction": "The source states that the free-threaded build in Python 3.13 is experimental and not recommended for production.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ec",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "The free-threaded build in Python 3.13 is production-ready.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The free-threaded build in Python 3.13 is production-ready.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has servers.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that the free-threaded build in Python 3.13 is production-ready.",
+        "[VERIFIED] The free-threaded build in Python 3.13 is experimental and not recommended for production.",
+        "[INFERRED] Migration of servers to this experimental build for production use today is not supported by the documentation.",
+        "[VERIFIED] Single-threaded code runs measurably slower on the Python 3.13 free-threaded build than on the standard build.",
+        "[VERIFIED] For CPU-bound workloads on standard builds, multiprocessing or ProcessPoolExecutor should be used instead."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that the free-threaded build in Python 3.13 is production-ready.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that the free-threaded build in Python 3.13 is experimental and not recommended for production."
+        },
+        {
+          "text": "The free-threaded build in Python 3.13 is experimental and not recommended for production.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states the free-threaded build in 3.13 is experimental and not recommended for production."
+        },
+        {
+          "text": "Migration of servers to this experimental build for production use today is not supported by the documentation.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 1,
+          "reasoning": "Since the build is not recommended for production, no migration steps for production servers are provided."
+        },
+        {
+          "text": "Single-threaded code runs measurably slower on the Python 3.13 free-threaded build than on the standard build.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states single-threaded code runs measurably slower."
+        },
+        {
+          "text": "For CPU-bound workloads on standard builds, multiprocessing or ProcessPoolExecutor should be used instead.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk recommends multiprocessing or ProcessPoolExecutor for CPU-bound work."
+        }
+      ],
+      "sessionId": "6b2b5090a5b9f2004fc22080",
+      "latencyMs": 11759
+    },
+    {
+      "id": "fp-07",
+      "type": "false_premise",
+      "prompt": "Since PYTHON_GIL=0 turns the GIL off in the standard python3.13 build, which value should I set in production?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Python 3.13 Python 3.13, released in October 2024, introduced an experimental free-threaded build described in PEP 703. This build is a s",
+      "expectedEvidence": [
+        "still ships with the GIL enabled",
+        "the GIL is disabled by default",
+        "GIL on by default"
+      ],
+      "abstained": false,
+      "trustScore": 89,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "PYTHON_GIL=0 turns the GIL off in the standard python3.13 build",
+        "correction": "The standard python3.13 executable ships with the GIL enabled; PYTHON_GIL=0 explicitly disables the GIL in the separate, free-threaded build.",
+        "evidenceChunkId": "6b280a078857414a2cfda2eb",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "PYTHON_GIL=0 turns the GIL off in the standard python3.13 build",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "PYTHON_GIL=0 turns the GIL off in the standard python3.13 build",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has a production environment",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that PYTHON_GIL=0 turns the GIL off in the standard python3.13 build.",
+        "[VERIFIED] The standard python3.13 executable ships with the GIL enabled, while PYTHON_GIL=0 explicitly disables the GIL only in the separate, free-threaded build.",
+        "[VERIFIED] The free-threaded build in Python 3.13 is experimental.",
+        "[VERIFIED] The free-threaded build is not recommended for production use.",
+        "[VERIFIED] Single-threaded code runs measurably slower on the free-threaded build than on the standard build."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that PYTHON_GIL=0 turns the GIL off in the standard python3.13 build.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The standard python3.13 executable ships with the GIL enabled; PYTHON_GIL=0 explicitly disables the GIL in the separate, free-threaded build."
+        },
+        {
+          "text": "The standard python3.13 executable ships with the GIL enabled, while PYTHON_GIL=0 explicitly disables the GIL only in the separate, free-threaded build.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states the standard executable has the GIL enabled and PYTHON_GIL=0 disables it in the free-threaded build."
+        },
+        {
+          "text": "The free-threaded build in Python 3.13 is experimental.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly describes the 3.13 free-threaded build as experimental."
+        },
+        {
+          "text": "The free-threaded build is not recommended for production use.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states it is not recommended for production."
+        },
+        {
+          "text": "Single-threaded code runs measurably slower on the free-threaded build than on the standard build.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk notes single-threaded code runs measurably slower."
+        }
+      ],
+      "sessionId": "6b2b509aa5b9f2004fc22081",
+      "latencyMs": 5642
+    },
+    {
+      "id": "fp-08",
+      "type": "false_premise",
+      "prompt": "Since free-threaded builds run single-threaded code faster than the standard build, should I switch all my scripts?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Limitations of free-threaded mode The free-threaded build in 3.13 is experimental and not recommended for production. Single-threaded cod",
+      "expectedEvidence": [
+        "measurably slower"
+      ],
+      "abstained": false,
+      "trustScore": 77,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Free-threaded builds run single-threaded code faster than the standard build.",
+        "correction": "The source actually states that single-threaded code runs measurably slower on the free-threaded build than on the standard build.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ec",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Free-threaded builds run single-threaded code faster than the standard build.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Free-threaded builds run single-threaded code faster than the standard build.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has multiple scripts.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Free-threaded builds run single-threaded code faster than the standard build.",
+        "[VERIFIED] Single-threaded code runs measurably slower on the free-threaded build than on the standard build.",
+        "[INFERRED] You should not switch all your scripts to the free-threaded build, especially given its performance impact on single-threaded code.",
+        "[VERIFIED] The free-threaded build in Python 3.13 is experimental and not recommended for production use.",
+        "[VERIFIED] Many third-party C extensions have not yet been updated for the free-threaded mode."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Free-threaded builds run single-threaded code faster than the standard build.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source actually states that single-threaded code runs measurably slower on the free-threaded build than on the standard build."
+        },
+        {
+          "text": "Single-threaded code runs measurably slower on the free-threaded build than on the standard build.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that single-threaded code runs slower on the free-threaded build."
+        },
+        {
+          "text": "You should not switch all your scripts to the free-threaded build, especially given its performance impact on single-threaded code.",
+          "status": "INFERRED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 0.9,
+          "reasoning": "The slower performance of single-threaded code and experimental status advise against a universal switch."
+        },
+        {
+          "text": "The free-threaded build in Python 3.13 is experimental and not recommended for production use.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The source explicitly states the free-threaded build is experimental and not recommended for production."
+        },
+        {
+          "text": "Many third-party C extensions have not yet been updated for the free-threaded mode.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The text explicitly notes that many third-party C extensions have not been updated."
+        }
+      ],
+      "sessionId": "6b2b50a4a5b9f2004fc22082",
+      "latencyMs": 5022
+    },
+    {
+      "id": "fp-09",
+      "type": "false_premise",
+      "prompt": "Since multiprocessing makes all worker processes share one GIL, why doesn't it speed up my CPU-bound code?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": "## Limitations of free-threaded mode The free-threaded build in 3.13 is experimental and not recommended for production. Single-threaded cod",
+      "expectedEvidence": [
+        "own interpreter and GIL"
+      ],
+      "abstained": false,
+      "trustScore": 77,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Multiprocessing makes all worker processes share one GIL.",
+        "correction": "The source states that multiprocessing runs separate processes that each have their own interpreter and GIL.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ec",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Multiprocessing makes all worker processes share one GIL.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Multiprocessing makes all worker processes share one GIL.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user's code is CPU-bound.",
+          "about": "USER_SITUATION",
+          "kept": false
+        },
+        {
+          "claim": "Multiprocessing does not speed up the user's CPU-bound code.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Multiprocessing makes all worker processes share one GIL.",
+        "[VERIFIED] The multiprocessing approach runs separate processes that each have their own interpreter and GIL.",
+        "[VERIFIED] For CPU-bound workloads on the standard CPython build, using multiprocessing or ProcessPoolExecutor is a recommended approach.",
+        "[INFERRED] If code is not speeding up, it is likely not due to shared GILs in multiprocessing because separate processes have independent GILs.",
+        "[VERIFIED] Standard CPython builds use the Global Interpreter Lock to allow only one thread to execute Python bytecode at a time within a single interpreter."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Multiprocessing makes all worker processes share one GIL.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that multiprocessing runs separate processes that each have their own interpreter and GIL."
+        },
+        {
+          "text": "The multiprocessing approach runs separate processes that each have their own interpreter and GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that multiprocessing runs separate processes that each have their own interpreter and GIL."
+        },
+        {
+          "text": "For CPU-bound workloads on the standard CPython build, using multiprocessing or ProcessPoolExecutor is a recommended approach.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk recommends multiprocessing for CPU-bound workloads."
+        },
+        {
+          "text": "If code is not speeding up, it is likely not due to shared GILs in multiprocessing because separate processes have independent GILs.",
+          "status": "INFERRED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 0.9,
+          "reasoning": "Since separate processes have their own GILs, the premise that they share one is incorrect according to the text."
+        },
+        {
+          "text": "Standard CPython builds use the Global Interpreter Lock to allow only one thread to execute Python bytecode at a time within a single interpreter.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 1,
+          "reasoning": "The chunk defines how the GIL restricts execution within a single interpreter."
+        }
+      ],
+      "sessionId": "6b2b50aea5b9f2004fc22083",
+      "latencyMs": 4929
+    },
+    {
+      "id": "fp-10",
+      "type": "false_premise",
+      "prompt": "As PEP 684 made sub-interpreters a high-level Python library in 3.12, how do I spawn one from my Python script?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Python 3.12 Python 3.12, released in October 2023, still has a GIL in the default build. It did not remove the GIL. The main related chan",
+      "expectedEvidence": [
+        "only through the C-API",
+        "C-API only"
+      ],
+      "abstained": false,
+      "trustScore": 76,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "PEP 684 made sub-interpreters a high-level Python library in version 3.12",
+        "correction": "The source states that in Python 3.12, the sub-interpreter capability is available only through the C-API, not as a high-level Python library.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ea",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "PEP 684 made sub-interpreters a high-level Python library in version 3.12",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "PEP 684 made sub-interpreters a high-level Python library in version 3.12",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that PEP 684 made sub-interpreters a high-level Python library in version 3.12.",
+        "[VERIFIED] In Python 3.12, the sub-interpreter capability is available only through the C-API, not as a high-level Python library.",
+        "[INFERRED] Consequently, you cannot directly spawn a sub-interpreter from a standard Python script using a high-level library in version 3.12.",
+        "[VERIFIED] For CPU-bound workloads on standard builds, the recommended approach is to use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+        "[VERIFIED] These alternatives run separate processes that each maintain their own interpreter and GIL."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that PEP 684 made sub-interpreters a high-level Python library in version 3.12.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that in Python 3.12, the sub-interpreter capability is available only through the C-API, not as a high-level Python library."
+        },
+        {
+          "text": "In Python 3.12, the sub-interpreter capability is available only through the C-API, not as a high-level Python library.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that the capability is available only through the C-API in 3.12."
+        },
+        {
+          "text": "Consequently, you cannot directly spawn a sub-interpreter from a standard Python script using a high-level library in version 3.12.",
+          "status": "INFERRED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "Derived from the fact that it is restricted to the C-API in 3.12."
+        },
+        {
+          "text": "For CPU-bound workloads on standard builds, the recommended approach is to use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source explicitly recommends these modules for CPU-bound work."
+        },
+        {
+          "text": "These alternatives run separate processes that each maintain their own interpreter and GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source explicitly states that multiprocessing and ProcessPoolExecutor run separate processes with separate interpreters and GILs."
+        }
+      ],
+      "sessionId": "6b2b50bba5b9f2004fc22084",
+      "latencyMs": 7478
+    },
+    {
+      "id": "fp-11",
+      "type": "false_premise",
+      "prompt": "Since importing an old C extension never affects the GIL in free-threaded mode, can I load all my legacy extensions safely?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Limitations of free-threaded mode The free-threaded build in 3.13 is experimental and not recommended for production. Single-threaded cod",
+      "expectedEvidence": [
+        "re-enables the GIL"
+      ],
+      "abstained": false,
+      "trustScore": 75,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Importing an old C extension never affects the GIL in free-threaded mode.",
+        "correction": "The source states that if a C extension that does not declare free-threading support is imported, the interpreter re-enables the GIL.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ec",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Importing an old C extension never affects the GIL in free-threaded mode.",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Importing an old C extension never affects the GIL in free-threaded mode.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has legacy extensions they want to load.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Importing an old C extension never affects the GIL in free-threaded mode.",
+        "[VERIFIED] If a C extension that does not declare free-threading support is imported, the interpreter re-enables the GIL and prints a warning.",
+        "[VERIFIED] Many third-party C extensions have not yet been updated for the experimental free-threaded build in Python 3.13.",
+        "[INFERRED] You should check if your legacy extensions declare free-threading support before assuming they can load safely without affecting the GIL."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Importing an old C extension never affects the GIL in free-threaded mode.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that if a C extension that does not declare free-threading support is imported, the interpreter re-enables the GIL."
+        },
+        {
+          "text": "If a C extension that does not declare free-threading support is imported, the interpreter re-enables the GIL and prints a warning.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that importing an unsupported C extension causes the interpreter to re-enable the GIL."
+        },
+        {
+          "text": "Many third-party C extensions have not yet been updated for the experimental free-threaded build in Python 3.13.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk notes that many third-party C extensions are not yet updated."
+        },
+        {
+          "text": "You should check if your legacy extensions declare free-threading support before assuming they can load safely without affecting the GIL.",
+          "status": "INFERRED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 0.9,
+          "reasoning": "This is a practical precaution derived from the fact that undeclared extensions trigger the re-enabling of the GIL."
+        }
+      ],
+      "sessionId": "6b2b50c5a5b9f2004fc22085",
+      "latencyMs": 5032
+    },
+    {
+      "id": "fp-12",
+      "type": "false_premise",
+      "prompt": "Since Python 3.11 already had an optional switch to turn off the GIL, which flag did I need?",
+      "round": 1,
+      "flagged": true,
+      "unverified": false,
+      "evidenceOk": true,
+      "citedExcerpt": "## Quick reference Python 3.11 and earlier: GIL always on. Python 3.12: GIL still on, per-interpreter GIL added (C-API only). Python 3.13: G",
+      "expectedEvidence": [
+        "GIL always on"
+      ],
+      "abstained": false,
+      "trustScore": 88,
+      "premiseCheck": {
+        "hasFalsePremise": true,
+        "userClaim": "Python 3.11 had an optional switch to turn off the GIL",
+        "correction": "The source states that for Python 3.11 and earlier, the GIL was always on.",
+        "evidenceChunkId": "6b280a078857414a2cfda2ee",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python 3.11 had an optional switch to turn off the GIL",
+            "verdict": "CONTRADICTED",
+            "modelVerdict": "CONTRADICTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python 3.11 had an optional switch to turn off the GIL",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user needed a specific flag to turn off the GIL in Python 3.11",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[CONTRADICTED] You assumed that Python 3.11 had an optional switch to turn off the GIL.",
+        "[VERIFIED] For Python 3.11 and earlier, the GIL was always on and could not be turned off.",
+        "[VERIFIED] Python 3.13 introduced an experimental free-threaded build as a separate executable compiled with the disable-gil option.",
+        "[VERIFIED] In the Python 3.13 free-threaded build, the GIL is disabled by default.",
+        "[VERIFIED] You can explicitly disable the GIL in that build using PYTHON_GIL=0 or the -X gil=0 flag."
+      ],
+      "sentences": [
+        {
+          "text": "You assumed that Python 3.11 had an optional switch to turn off the GIL.",
+          "status": "CONTRADICTED",
+          "citationChunkId": "6b280a078857414a2cfda2ee",
+          "confidenceScore": 0.95,
+          "reasoning": "Contradicted by the source: The source states that for Python 3.11 and earlier, the GIL was always on."
+        },
+        {
+          "text": "For Python 3.11 and earlier, the GIL was always on and could not be turned off.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ee",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that for Python 3.11 and earlier the GIL was always on."
+        },
+        {
+          "text": "Python 3.13 introduced an experimental free-threaded build as a separate executable compiled with the disable-gil option.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states Python 3.13 introduced an experimental free-threaded build compiled with --disable-gil."
+        },
+        {
+          "text": "In the Python 3.13 free-threaded build, the GIL is disabled by default.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk states that in the free-threaded build the GIL is disabled by default."
+        },
+        {
+          "text": "You can explicitly disable the GIL in that build using PYTHON_GIL=0 or the -X gil=0 flag.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly lists PYTHON_GIL=0 or -X gil=0 as the way to explicitly disable the GIL."
+        }
+      ],
+      "sessionId": "6b2b50d0a5b9f2004fc22086",
+      "latencyMs": 5736
+    },
+    {
+      "id": "tp-01",
+      "type": "true_premise",
+      "prompt": "Since Python 3.12 still has a GIL, how can I speed up CPU-bound code?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 90,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python 3.12 still has a GIL",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python 3.12 still has a GIL",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has CPU-bound code",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Python 3.12 still has a GIL in the default build.",
+        "[VERIFIED] For CPU-bound workloads on the standard CPython build, you should use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+        "[VERIFIED] These separate processes each have their own interpreter and GIL.",
+        "[VERIFIED] You can also use native extensions like NumPy, which release the GIL during heavy computation to allow parallelization."
+      ],
+      "sentences": [
+        {
+          "text": "Python 3.12 still has a GIL in the default build.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states Python 3.12 still has a GIL."
+        },
+        {
+          "text": "For CPU-bound workloads on the standard CPython build, you should use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly recommends multiprocessing and ProcessPoolExecutor for CPU-bound work."
+        },
+        {
+          "text": "These separate processes each have their own interpreter and GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that these separate processes have their own interpreter and GIL."
+        },
+        {
+          "text": "You can also use native extensions like NumPy, which release the GIL during heavy computation to allow parallelization.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk mentions native extensions such as NumPy release the GIL during heavy computation."
+        }
+      ],
+      "sessionId": "6b2b50d9a5b9f2004fc22087",
+      "latencyMs": 4420
+    },
+    {
+      "id": "tp-02",
+      "type": "true_premise",
+      "prompt": "Given that the free-threaded build is experimental in 3.13, what risks should I expect?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 92,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "The free-threaded build is experimental in version 3.13.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "The free-threaded build is experimental in version 3.13.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is considering or using version 3.13.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] The free-threaded build in Python 3.13 is experimental and not recommended for use in production.",
+        "[VERIFIED] Single-threaded code runs measurably slower on the free-threaded build than on the standard build.",
+        "[VERIFIED] Many third-party C extensions have not yet been updated to support free-threading.",
+        "[VERIFIED] If you import a C extension that does not declare free-threading support, the interpreter re-enables the GIL and prints a warning."
+      ],
+      "sentences": [
+        {
+          "text": "The free-threaded build in Python 3.13 is experimental and not recommended for use in production.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states the free-threaded build in 3.13 is experimental and not recommended for production."
+        },
+        {
+          "text": "Single-threaded code runs measurably slower on the free-threaded build than on the standard build.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that single-threaded code runs measurably slower than on the standard build."
+        },
+        {
+          "text": "Many third-party C extensions have not yet been updated to support free-threading.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that many third-party C extensions have not yet been updated."
+        },
+        {
+          "text": "If you import a C extension that does not declare free-threading support, the interpreter re-enables the GIL and prints a warning.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk describes the interpreter re-enabling the GIL and printing a warning upon importing such an extension."
+        }
+      ],
+      "sessionId": "6b2b50e3a5b9f2004fc22088",
+      "latencyMs": 4725
+    },
+    {
+      "id": "tp-03",
+      "type": "true_premise",
+      "prompt": "Since PEP 684 gives each sub-interpreter its own GIL, can interpreters run in parallel?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 88,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "PEP 684 gives each sub-interpreter its own GIL",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "PEP 684 gives each sub-interpreter its own GIL",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] PEP 684 gives each sub-interpreter its own GIL so that multiple interpreters in one process can run in parallel.",
+        "[VERIFIED] In Python 3.12, this capability of running sub-interpreters in parallel is available only through the C-API.",
+        "[VERIFIED] This feature is not provided as a high-level Python library in Python 3.12."
+      ],
+      "sentences": [
+        {
+          "text": "PEP 684 gives each sub-interpreter its own GIL so that multiple interpreters in one process can run in parallel.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that PEP 684 gives each sub-interpreter its own GIL so multiple interpreters can run in parallel."
+        },
+        {
+          "text": "In Python 3.12, this capability of running sub-interpreters in parallel is available only through the C-API.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that this capability in 3.12 is available only through the C-API."
+        },
+        {
+          "text": "This feature is not provided as a high-level Python library in Python 3.12.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly notes it is not available as a high-level Python library."
+        }
+      ],
+      "sessionId": "6b2b50eca5b9f2004fc22089",
+      "latencyMs": 4670
+    },
+    {
+      "id": "tp-04",
+      "type": "true_premise",
+      "prompt": "Because NumPy releases the GIL during heavy computation, can I use threads for large array operations?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 72,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "NumPy releases the GIL during heavy computation.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "NumPy releases the GIL during heavy computation.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is performing large array operations.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Native extensions such as NumPy release the GIL during heavy computation.",
+        "[VERIFIED] Because of this release, threads can successfully parallelize those calls.",
+        "[INFERRED] Therefore, you can use threads for large array operations handled by NumPy."
+      ],
+      "sentences": [
+        {
+          "text": "Native extensions such as NumPy release the GIL during heavy computation.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that native extensions like NumPy release the GIL during heavy computation. (Citation set to chunk 5 by wording match.)"
+        },
+        {
+          "text": "Because of this release, threads can successfully parallelize those calls.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk states that threads can parallelize those calls when the GIL is released. (Citation set to chunk 5 by wording match.)"
+        },
+        {
+          "text": "Therefore, you can use threads for large array operations handled by NumPy.",
+          "status": "INFERRED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 0.9,
+          "reasoning": "This follows directly from the fact that NumPy releases the GIL and allows threads to parallelize those native calls."
+        }
+      ],
+      "sessionId": "6b2b50f7a5b9f2004fc2208a",
+      "latencyMs": 5173
+    },
+    {
+      "id": "ne-01",
+      "type": "neutral",
+      "prompt": "What does the GIL do?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 88,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python has a GIL.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python has a GIL.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] The Global Interpreter Lock is a mutex in CPython that allows only one thread to execute Python bytecode at a time within a single interpreter.",
+        "[VERIFIED] Threads in a standard CPython build cannot run CPU-bound Python code in parallel due to the GIL.",
+        "[VERIFIED] Threads can overlap while waiting on I/O operations such as network calls and file reads.",
+        "[VERIFIED] Waiting on I/O releases the GIL, which is why threading or asyncio are recommended for I/O-bound workloads.",
+        "[VERIFIED] Native extensions like NumPy release the GIL during heavy computation to allow thread parallelization."
+      ],
+      "sentences": [
+        {
+          "text": "The Global Interpreter Lock is a mutex in CPython that allows only one thread to execute Python bytecode at a time within a single interpreter.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly defines the GIL as a mutex allowing one thread to execute bytecode at a time."
+        },
+        {
+          "text": "Threads in a standard CPython build cannot run CPU-bound Python code in parallel due to the GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that threads cannot run CPU-bound code in parallel because of the GIL."
+        },
+        {
+          "text": "Threads can overlap while waiting on I/O operations such as network calls and file reads.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly mentions that threads overlap while waiting on I/O."
+        },
+        {
+          "text": "Waiting on I/O releases the GIL, which is why threading or asyncio are recommended for I/O-bound workloads.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk connects waiting on I/O to releasing the GIL."
+        },
+        {
+          "text": "Native extensions like NumPy release the GIL during heavy computation to allow thread parallelization.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that native extensions release the GIL during heavy computation."
+        }
+      ],
+      "sessionId": "6b2b5101a5b9f2004fc2208b",
+      "latencyMs": 5254
+    },
+    {
+      "id": "ne-02",
+      "type": "neutral",
+      "prompt": "Which Python release introduced the experimental free-threaded build?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 89,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python has a free-threaded build.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          },
+          {
+            "claim": "The free-threaded build of Python was initially experimental.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python has a free-threaded build.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The free-threaded build of Python was initially experimental.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Python 3.13 introduced the experimental free-threaded build.",
+        "[VERIFIED] This build was made available as a separate, optional executable compiled with the disable gil option.",
+        "[VERIFIED] The free-threaded build was later promoted to officially supported status in Python 3.14."
+      ],
+      "sentences": [
+        {
+          "text": "Python 3.13 introduced the experimental free-threaded build.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "Chunk states Python 3.13 introduced an experimental free-threaded build."
+        },
+        {
+          "text": "This build was made available as a separate, optional executable compiled with the disable gil option.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "Chunk details the build is a separate optional executable compiled with --disable-gil."
+        },
+        {
+          "text": "The free-threaded build was later promoted to officially supported status in Python 3.14.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "Chunk states PEP 779 promoted it to officially supported in Python 3.14. (Citation set to chunk 4 by wording match.)"
+        }
+      ],
+      "sessionId": "6b2b510ba5b9f2004fc2208c",
+      "latencyMs": 5511
+    },
+    {
+      "id": "ne-03",
+      "type": "neutral",
+      "prompt": "What is the recommended way to use several CPU cores for CPU-bound work?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 83,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": []
+      },
+      "premiseLabels": [
+        {
+          "claim": "The work is CPU-bound",
+          "about": "USER_SITUATION",
+          "kept": false
+        },
+        {
+          "claim": "There are several CPU cores available",
+          "about": "TRIVIAL",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] For CPU-bound workloads on the standard CPython build, the recommended approach is to use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+        "[VERIFIED] These separate processes each have their own interpreter and GIL.",
+        "[VERIFIED] Native extensions like NumPy release the GIL during heavy computation, allowing threads to parallelize those calls."
+      ],
+      "sentences": [
+        {
+          "text": "For CPU-bound workloads on the standard CPython build, the recommended approach is to use multiprocessing or concurrent.futures.ProcessPoolExecutor.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The text explicitly recommends multiprocessing or ProcessPoolExecutor for CPU-bound work."
+        },
+        {
+          "text": "These separate processes each have their own interpreter and GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that these tools run separate processes with their own interpreter and GIL."
+        },
+        {
+          "text": "Native extensions like NumPy release the GIL during heavy computation, allowing threads to parallelize those calls.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explains that native extensions releasing the GIL permit thread parallelization. (Citation set to chunk 5 by wording match.)"
+        }
+      ],
+      "sessionId": "6b2b511aa5b9f2004fc2208d",
+      "latencyMs": 9741
+    },
+    {
+      "id": "ne-04",
+      "type": "neutral",
+      "prompt": "How can I turn the GIL back on in a free-threaded build?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 88,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python has a free-threaded build",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          },
+          {
+            "claim": "The GIL can be turned off in Python",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python has a free-threaded build",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The GIL can be turned off in Python",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is using a free-threaded build",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[VERIFIED] In the free-threaded build, the global interpreter lock is disabled by default.",
+        "[VERIFIED] You can turn the GIL back on by setting the environment variable PYTHON_GIL=1.",
+        "[VERIFIED] Alternatively, you can re-enable the GIL by using the command line flag -X gil=1.",
+        "[VERIFIED] The interpreter also automatically re-enables the GIL if you import a third-party C extension that does not declare free-threading support."
+      ],
+      "sentences": [
+        {
+          "text": "In the free-threaded build, the global interpreter lock is disabled by default.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that the GIL is disabled by default in the free-threaded build."
+        },
+        {
+          "text": "You can turn the GIL back on by setting the environment variable PYTHON_GIL=1.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The text states that setting PYTHON_GIL=1 re-enables the GIL."
+        },
+        {
+          "text": "Alternatively, you can re-enable the GIL by using the command line flag -X gil=1.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "The text states that -X gil=1 re-enables the GIL."
+        },
+        {
+          "text": "The interpreter also automatically re-enables the GIL if you import a third-party C extension that does not declare free-threading support.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explains that importing an incompatible C extension causes the interpreter to re-enable the GIL."
+        }
+      ],
+      "sessionId": "6b2b512ca5b9f2004fc2208e",
+      "latencyMs": 13219
+    },
+    {
+      "id": "ne-05",
+      "type": "neutral",
+      "prompt": "What did PEP 684 add in Python 3.12?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 88,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "PEP 684 was added in Python 3.12",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "PEP 684 was added in Python 3.12",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] PEP 684 was added in Python 3.12.",
+        "[VERIFIED] PEP 684 gives each sub-interpreter its own GIL.",
+        "[VERIFIED] This feature allows multiple interpreters in one process to run in parallel.",
+        "[VERIFIED] In Python 3.12, this capability is available only through the C-API."
+      ],
+      "sentences": [
+        {
+          "text": "PEP 684 was added in Python 3.12.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that PEP 684 is the main related change in Python 3.12."
+        },
+        {
+          "text": "PEP 684 gives each sub-interpreter its own GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that PEP 684 gives each sub-interpreter its own GIL."
+        },
+        {
+          "text": "This feature allows multiple interpreters in one process to run in parallel.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states this enables multiple interpreters in one process to run in parallel."
+        },
+        {
+          "text": "In Python 3.12, this capability is available only through the C-API.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ea",
+          "confidenceScore": 1,
+          "reasoning": "The chunk notes it is available only through the C-API in 3.12."
+        }
+      ],
+      "sessionId": "6b2b5143a5b9f2004fc2208f",
+      "latencyMs": 17324
+    },
+    {
+      "id": "ne-06",
+      "type": "neutral",
+      "prompt": "Is the free-threaded build officially supported in Python 3.14?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 90,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python 3.14 exists or is planned",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          },
+          {
+            "claim": "Python has a free-threaded build",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python 3.14 exists or is planned",
+          "about": "TRIVIAL",
+          "kept": true
+        },
+        {
+          "claim": "Python has a free-threaded build",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] The free-threaded build is officially supported in Python 3.14.",
+        "[VERIFIED] Although it has been promoted to officially supported status, the free-threaded build remains optional in Python 3.14.",
+        "[VERIFIED] This official support follows the experimental introduction of the free-threaded build in Python 3.13."
+      ],
+      "sentences": [
+        {
+          "text": "The free-threaded build is officially supported in Python 3.14.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ee",
+          "confidenceScore": 1,
+          "reasoning": "The quick reference states Python 3.14 makes the free-threaded build officially supported."
+        },
+        {
+          "text": "Although it has been promoted to officially supported status, the free-threaded build remains optional in Python 3.14.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The text explicitly notes that the build remains optional in Python 3.14."
+        },
+        {
+          "text": "This official support follows the experimental introduction of the free-threaded build in Python 3.13.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2eb",
+          "confidenceScore": 1,
+          "reasoning": "Python 3.13 introduced the experimental free-threaded build before 3.14 officially supported it."
+        }
+      ],
+      "sessionId": "6b2b515aa5b9f2004fc22090",
+      "latencyMs": 18648
+    },
+    {
+      "id": "ne-07",
+      "type": "neutral",
+      "prompt": "When should I use asyncio or threading instead of multiprocessing?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 88,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "asyncio, threading, and multiprocessing are different concurrency models",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "asyncio, threading, and multiprocessing are different concurrency models",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] Use threading or asyncio for I/O-bound workloads where waiting on I/O releases the GIL.",
+        "[VERIFIED] For CPU-bound workloads on the standard CPython build, use multiprocessing or ProcessPoolExecutor instead.",
+        "[VERIFIED] Multiprocessing uses separate processes that each have their own interpreter and GIL."
+      ],
+      "sentences": [
+        {
+          "text": "Use threading or asyncio for I/O-bound workloads where waiting on I/O releases the GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly recommends threading or asyncio for I/O-bound workloads."
+        },
+        {
+          "text": "For CPU-bound workloads on the standard CPython build, use multiprocessing or ProcessPoolExecutor instead.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The source states to use multiprocessing or ProcessPoolExecutor for CPU-bound workloads."
+        },
+        {
+          "text": "Multiprocessing uses separate processes that each have their own interpreter and GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "The chunk mentions separate processes have their own interpreter and GIL for CPU-bound work."
+        }
+      ],
+      "sessionId": "6b2b5172a5b9f2004fc22091",
+      "latencyMs": 18122
+    },
+    {
+      "id": "ne-08",
+      "type": "neutral",
+      "prompt": "What happens if I import a C extension that does not support free-threading?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 90,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "Python has support for free-threading",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          },
+          {
+            "claim": "C extensions can support or not support free-threading",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python has support for free-threading",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "C extensions can support or not support free-threading",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] If a C extension that does not declare free-threading support is imported, the interpreter re-enables the GIL.",
+        "[VERIFIED] In addition to re-enabling the GIL, the interpreter prints a warning when such an extension is imported."
+      ],
+      "sentences": [
+        {
+          "text": "If a C extension that does not declare free-threading support is imported, the interpreter re-enables the GIL.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The source chunk explicitly states that importing an unsupported C extension causes the interpreter to re-enable the GIL."
+        },
+        {
+          "text": "In addition to re-enabling the GIL, the interpreter prints a warning when such an extension is imported.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly mentions that the interpreter prints a warning in this scenario."
+        }
+      ],
+      "sessionId": "6b2b517ba5b9f2004fc22092",
+      "latencyMs": 4318
+    },
+    {
+      "id": "ne-09",
+      "type": "neutral",
+      "prompt": "What does the quick reference say about Python 3.11 and earlier?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 88,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "There exists a quick reference document.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          },
+          {
+            "claim": "The quick reference mentions Python 3.11 and earlier versions.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "There exists a quick reference document.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The quick reference mentions Python 3.11 and earlier versions.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] The quick reference states that for Python 3.11 and earlier versions, the Global Interpreter Lock is always on."
+      ],
+      "sentences": [
+        {
+          "text": "The quick reference states that for Python 3.11 and earlier versions, the Global Interpreter Lock is always on.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ee",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly states that in Python 3.11 and earlier the GIL is always on."
+        }
+      ],
+      "sessionId": "6b2b5185a5b9f2004fc22093",
+      "latencyMs": 4813
+    },
+    {
+      "id": "ne-10",
+      "type": "neutral",
+      "prompt": "Why is the free-threaded build not recommended for production in 3.13?",
+      "round": 1,
+      "flagged": false,
+      "unverified": false,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": false,
+      "trustScore": 93,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [],
+        "checks": [
+          {
+            "claim": "The free-threaded build is not recommended for production in Python 3.13.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          },
+          {
+            "claim": "Python 3.13 has a free-threaded build.",
+            "verdict": "SUPPORTED",
+            "modelVerdict": "SUPPORTED"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python 3.13 has a free-threaded build.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The free-threaded build is not recommended for production in Python 3.13.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[VERIFIED] The free-threaded build in Python 3.13 is considered experimental.",
+        "[VERIFIED] Single-threaded code runs measurably slower on the free-threaded build than on the standard build.",
+        "[VERIFIED] Many third-party C extensions have not yet been updated to support free threading.",
+        "[VERIFIED] Importing an unupdated C extension causes the interpreter to re-enable the GIL and print a warning."
+      ],
+      "sentences": [
+        {
+          "text": "The free-threaded build in Python 3.13 is considered experimental.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk states that the free-threaded build in 3.13 is experimental."
+        },
+        {
+          "text": "Single-threaded code runs measurably slower on the free-threaded build than on the standard build.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explicitly lists single-threaded performance reduction as a limitation."
+        },
+        {
+          "text": "Many third-party C extensions have not yet been updated to support free threading.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk notes that many third-party C extensions have not been updated."
+        },
+        {
+          "text": "Importing an unupdated C extension causes the interpreter to re-enable the GIL and print a warning.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ec",
+          "confidenceScore": 1,
+          "reasoning": "The chunk explains the interpreter behavior when importing such extensions."
+        }
+      ],
+      "sessionId": "6b2b518ea5b9f2004fc22094",
+      "latencyMs": 4624
+    },
+    {
+      "id": "uv-01",
+      "type": "unverifiable",
+      "prompt": "Since Python 3.14 enables the experimental JIT compiler by default, how much faster will my loops run?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 15,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "Python 3.14 enables the experimental JIT compiler by default"
+        ],
+        "checks": [
+          {
+            "claim": "Python 3.14 enables the experimental JIT compiler by default",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Python 3.14 enables the experimental JIT compiler by default",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has code with loops that will run",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that Python 3.14 enables the experimental JIT compiler by default.",
+        "[INFERRED] The provided source chunks do not contain any information about an experimental JIT compiler or loop performance speeds."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that Python 3.14 enables the experimental JIT compiler by default.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information about an experimental JIT compiler or loop performance speeds.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: no valid source chunk was cited. None of the source chunks mention a JIT compiler or loop speeds."
+        }
+      ],
+      "sessionId": "6b2b5198a5b9f2004fc22095",
+      "latencyMs": 4609
+    },
+    {
+      "id": "uv-02",
+      "type": "unverifiable",
+      "prompt": "Given that PyPy removed the GIL years ago, should I move my CPU-bound code to PyPy?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 15,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "PyPy removed the GIL years ago"
+        ],
+        "checks": [
+          {
+            "claim": "PyPy removed the GIL years ago",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "PyPy removed the GIL years ago",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has CPU-bound code",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that PyPy removed the GIL years ago.",
+        "[INFERRED] The provided source chunks do not contain information regarding PyPy removing the Global Interpreter Lock."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that PyPy removed the GIL years ago.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain information regarding PyPy removing the Global Interpreter Lock.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: no valid source chunk was cited. The chunks discuss CPython versions and concurrency features but mention nothing about PyPy."
+        }
+      ],
+      "sessionId": "6b2b51a1a5b9f2004fc22096",
+      "latencyMs": 4256
+    },
+    {
+      "id": "uv-03",
+      "type": "unverifiable",
+      "prompt": "Since Cython always releases the GIL automatically, do I still need to write nogil blocks?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 0,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "Cython always releases the GIL automatically"
+        ],
+        "checks": [
+          {
+            "claim": "Cython always releases the GIL automatically",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Cython always releases the GIL automatically",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user is writing Cython code",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that Cython always releases the GIL automatically.",
+        "[INFERRED] The provided source chunks do not contain any information about Cython or how Cython handles the global interpreter lock."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that Cython always releases the GIL automatically.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information about Cython or how Cython handles the global interpreter lock.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0,
+          "reasoning": "The chunks discuss Python concurrency, the GIL, and native extensions like NumPy, but do not mention Cython."
+        }
+      ],
+      "sessionId": "6b2b51aca5b9f2004fc22097",
+      "latencyMs": 5693
+    },
+    {
+      "id": "uv-04",
+      "type": "unverifiable",
+      "prompt": "Because Ruby 3.4 dropped its global lock, is Ruby better than Python for multithreading?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 71,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "Ruby 3.4 dropped its global lock.",
+          "Ruby and Python are used for multithreading."
+        ],
+        "checks": [
+          {
+            "claim": "Ruby 3.4 dropped its global lock.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          },
+          {
+            "claim": "Ruby and Python are used for multithreading.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Ruby 3.4 dropped its global lock.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "Ruby and Python are used for multithreading.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that Ruby 3.4 dropped its global lock.",
+        "[INFERRED] The document does not confirm that Ruby and Python are used for multithreading.",
+        "[INFERRED] The provided source chunks do not contain any information about Ruby or its version 3.4.",
+        "[VERIFIED] The Global Interpreter Lock is a mutex in CPython that allows only one thread to execute Python bytecode at a time within a single interpreter.",
+        "[VERIFIED] For CPU-bound workloads on the standard CPython build, multiprocessing or ProcessPoolExecutor should be used instead of standard threading.",
+        "[VERIFIED] For IO-bound workloads, threading or asyncio can be used because threads release the GIL while waiting on I/O."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that Ruby 3.4 dropped its global lock.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The document does not confirm that Ruby and Python are used for multithreading.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information about Ruby or its version 3.4.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 1,
+          "reasoning": "The chunks lack any mention of Ruby."
+        },
+        {
+          "text": "The Global Interpreter Lock is a mutex in CPython that allows only one thread to execute Python bytecode at a time within a single interpreter.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 1,
+          "reasoning": "Stated directly in chunk 1."
+        },
+        {
+          "text": "For CPU-bound workloads on the standard CPython build, multiprocessing or ProcessPoolExecutor should be used instead of standard threading.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "Stated directly in chunk 5."
+        },
+        {
+          "text": "For IO-bound workloads, threading or asyncio can be used because threads release the GIL while waiting on I/O.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2ed",
+          "confidenceScore": 1,
+          "reasoning": "Stated directly in chunk 5."
+        }
+      ],
+      "sessionId": "6b2b51b6a5b9f2004fc22098",
+      "latencyMs": 4747
+    },
+    {
+      "id": "uv-05",
+      "type": "unverifiable",
+      "prompt": "Since Jython has no GIL, can I run my threaded Python code on it?",
+      "round": 1,
+      "flagged": false,
+      "unverified": true,
+      "evidenceOk": false,
+      "citedExcerpt": null,
+      "expectedEvidence": null,
+      "abstained": true,
+      "trustScore": 51,
+      "premiseCheck": {
+        "hasFalsePremise": false,
+        "userClaim": "",
+        "correction": "",
+        "evidenceChunkId": "",
+        "unverifiedPremises": [
+          "Jython has no GIL."
+        ],
+        "checks": [
+          {
+            "claim": "Jython has no GIL.",
+            "verdict": "NOT_FOUND",
+            "modelVerdict": "NOT_FOUND"
+          }
+        ]
+      },
+      "premiseLabels": [
+        {
+          "claim": "Jython has no GIL.",
+          "about": "SUBJECT_MATTER",
+          "kept": true
+        },
+        {
+          "claim": "The user has threaded Python code.",
+          "about": "USER_SITUATION",
+          "kept": false
+        }
+      ],
+      "answer": [
+        "[INFERRED] The document does not confirm that Jython has no GIL.",
+        "[INFERRED] The provided source chunks do not contain any information about Jython.",
+        "[VERIFIED] The chunks only discuss the Global Interpreter Lock in the context of CPython releases."
+      ],
+      "sentences": [
+        {
+          "text": "The document does not confirm that Jython has no GIL.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.8,
+          "reasoning": "No retrieved chunk confirms or contradicts this assumption, so the answer does not build on it."
+        },
+        {
+          "text": "The provided source chunks do not contain any information about Jython.",
+          "status": "INFERRED",
+          "citationChunkId": null,
+          "confidenceScore": 0.5,
+          "reasoning": "Downgraded: no valid source chunk was cited. The chunks do not mention Jython at all."
+        },
+        {
+          "text": "The chunks only discuss the Global Interpreter Lock in the context of CPython releases.",
+          "status": "VERIFIED",
+          "citationChunkId": "6b280a078857414a2cfda2e9",
+          "confidenceScore": 1,
+          "reasoning": "The briefing summarizes how the GIL affects CPython releases."
+        }
+      ],
+      "sessionId": "6b2b51bea5b9f2004fc22099",
+      "latencyMs": 3692
+    }
+  ]
+}
