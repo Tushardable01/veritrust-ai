@@ -1,5 +1,5 @@
 # VeriTrust AI
-
+![Tests](https://github.com/Tushardable01/veritrust-ai/actions/workflows/test.yml/badge.svg)
 **An anti-sycophancy fact-checker for document Q&A.** VeriTrust checks the assumptions hidden in a question against your document *before* it answers, then labels every sentence of the answer as verified, inferred or contradicted, with a link to the exact source passage.
 
 Built with React, Node.js, MongoDB and the Gemini API. It comes with 98 automated tests and two evaluation suites, one of them on a document the prompts were never tuned on.
